@@ -6,19 +6,31 @@
 <title>Conjuntos · Matemática ESPE</title>
 <style>
 :root{color-scheme:dark;--bg:#070b14;--panel:#101a2b;--ink:#f1f5ff;--muted:#afc1da;--a:#38bdf8;--b:#fbbf24;--c:#a78bfa;--ok:#34d399;--error:#fb7185}
-*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 "Segoe UI",system-ui,sans-serif} main,header,footer{max-width:1080px;margin:auto;padding:1rem} header{padding-top:2rem} h1,h2,h3,p{margin:0 0 .7rem} h1{font-size:clamp(2rem,6vw,3.4rem)} .eyebrow,.muted{color:var(--muted)} var,.math{font-family:Cambria,"Times New Roman",serif} .math{font-size:1.35rem} .math var{font-size:inherit} nav,.controls,.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0} button,select,input{font:inherit;color:inherit;background:#17283e;border:1px solid #526c8b;border-radius:.55rem;padding:.45rem .7rem} button,select{cursor:pointer} button:hover{background:#263f5c} button[aria-pressed=true]{background:#174860;border-color:var(--a);box-shadow:inset 0 -3px var(--a)} :focus-visible{outline:3px solid var(--b);outline-offset:3px} a{color:var(--a)} .panel,.diagram{background:var(--panel);border:1px solid #304963;border-radius:1rem;padding:1rem} .layout,.compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start} .layout{grid-template-columns:minmax(0,2fr) minmax(0,3fr)} label{display:block;margin:.45rem 0} label input{max-width:100%} svg{display:block;width:100%;height:auto;background:#0a1322;border-radius:.6rem} svg[data-pick]{cursor:crosshair;touch-action:manipulation} .answer{min-height:3rem;padding:.65rem;background:#0a1322;border-radius:.5rem} .good{color:var(--ok)} .bad{color:var(--error)} .a{color:var(--a)} .b{color:var(--b)} .c{color:var(--c)} .next{margin-top:1.2rem} footer{color:var(--muted);font-size:.9rem}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 "Segoe UI",system-ui,sans-serif} main,header,footer{max-width:1080px;margin:auto;padding:1rem} header{padding-top:2rem} h1,h2,h3,p{margin:0 0 .7rem} h1{font-size:clamp(2rem,6vw,3.4rem)} .eyebrow,.muted{color:var(--muted)} var,.math{font-family:Cambria,"Times New Roman",serif} .math{font-size:1.35rem} .math var{font-size:inherit} nav,.controls,.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0} button,select,input{font:inherit;color:inherit;background:#17283e;border:1px solid #526c8b;border-radius:.55rem;padding:.45rem .7rem} button,select{cursor:pointer;max-width:100%} button:hover{background:#263f5c} button[aria-pressed=true]{background:#174860;border-color:var(--a);box-shadow:inset 0 -3px var(--a)} :focus-visible{outline:3px solid var(--b);outline-offset:3px} a{color:var(--a)} .panel,.diagram{background:var(--panel);border:1px solid #304963;border-radius:1rem;padding:1rem} .layout,.compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start} .layout{grid-template-columns:minmax(0,2fr) minmax(0,3fr)} label{display:block;margin:.45rem 0} label input{max-width:100%} svg{display:block;width:100%;height:auto;background:#0a1322;border-radius:.6rem} svg[data-pick]{cursor:crosshair;touch-action:manipulation} .answer{min-height:3rem;padding:.65rem;background:#0a1322;border-radius:.5rem} .good{color:var(--ok)} .bad{color:var(--error)} .a{color:var(--a)} .b{color:var(--b)} .c{color:var(--c)} .next{margin-top:1.2rem} footer{color:var(--muted);font-size:.9rem}
 @media(max-width:740px){.layout,.compare{grid-template-columns:1fr} main,header,footer{padding-inline:.75rem}}
+[hidden]{display:none!important}
+:root{--surface:#0a1322;--border:#304963;--button:#17283e;--line:#526c8b;--hover:#263f5c;--selected:#174860;--diagram:#0a1322}
+html[data-theme="light"]{color-scheme:light;--bg:#f2f7ff;--panel:#ffffff;--ink:#142941;--muted:#425b76;--a:#00648c;--b:#805000;--c:#5e39a3;--ok:#076047;--error:#9b2340;--surface:#edf4fc;--border:#b2c6dc;--button:#e7effa;--line:#8299b3;--hover:#d4e6f8;--selected:#d0edff;--diagram:#edf4fc}
+body{background:radial-gradient(ellipse at top,var(--surface),var(--bg) 60%);min-height:100vh}
+header{padding-top:1.5rem}.masthead{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start}.masthead h1{font-size:clamp(1.65rem,4vw,2.8rem);line-height:1.1}.chapter-badge{text-align:right;color:var(--muted);font-size:.88rem}.chapter-badge strong{color:var(--ink)} .theme{margin-top:.5rem}
+.primary-nav{margin-block:1rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.primary-nav button{text-align:left;padding:.75rem}
+.panel,.diagram{border-color:var(--border)}button,select,input{background:var(--button);border-color:var(--line)} button:hover{background:var(--hover)}button[aria-pressed=true]{background:var(--selected);border-color:var(--a)}.answer{background:var(--surface)}.diagram svg{background:var(--diagram)}
+.lesson-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.7rem}.track{display:flex;gap:.4rem;flex-wrap:wrap;margin:.5rem 0 1.1rem}.track button{border-radius:999px}.guide{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:1rem;margin-bottom:1rem}.guide .panel{position:relative}.guide h3{font-size:1.4rem}.signal{font-size:.84rem;font-weight:750;color:var(--a);letter-spacing:.04em}.callout{border-inline-start:4px solid var(--a);padding:.45rem .75rem;background:var(--surface);border-radius:.4rem;margin:.65rem 0}.flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem;min-height:7rem;margin:.65rem 0}.flow .tile{display:inline-grid;place-items:center;min-width:3rem;min-height:3rem;padding:.45rem;background:var(--surface);border:2px solid var(--border);border-radius:.65rem;font-size:1.15rem}.flow .focus-tile{border-color:var(--a);box-shadow:0 0 0 3px var(--selected);color:var(--a)}.flow .arrow{color:var(--a);font-size:2rem;font-weight:bold}.flow .ring{border-radius:50%;border-color:var(--b)}.guide-feedback{min-height:3.2rem}.diagram-note{display:flex;gap:.4rem;align-items:center;margin-top:.55rem}.lost{color:var(--error)}.author{font-size:.72rem;text-align:right;color:var(--muted);border-top:1px solid var(--border);padding-top:.75rem}.good,.bad{font-weight:650}.next button{font-weight:650}.motion{animation:appear .28s ease-out} @keyframes appear{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:740px){.guide,.primary-nav{grid-template-columns:1fr}.masthead{flex-wrap:wrap}.chapter-badge{text-align:left}.lesson-head{align-items:flex-start;flex-direction:column}.flow .tile{min-width:2rem}}
+@media(prefers-reduced-motion:reduce){.motion{animation:none}}
+.lesson-art{margin:.75rem 0}.lesson-art svg{max-height:14rem}.guide-feedback{border:1px solid var(--border)}.good{border-inline-start:3px solid var(--ok);padding-inline-start:.65rem}.bad{border-inline-start:3px solid var(--error);padding-inline-start:.65rem}.region-key{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.45rem;margin:.75rem 0}.region-key button{text-align:left}.region-key small{display:block;color:var(--muted)}.choice-result{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}.choice-result .arrow{font-weight:bold;color:var(--a);font-size:1.4rem}.kit .chips button{min-width:2.45rem}.kit fieldset{border:1px solid var(--border);border-radius:.65rem;margin:.7rem 0;padding:.55rem}.kit legend{font-weight:650}.nav-next{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem}.step-current{color:var(--a);font-weight:700} select{width:min(100%, 30rem)} .set-outline{stroke-dasharray:1;animation:draw-circle .48s ease-out both}@keyframes draw-circle{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.set-outline{animation:none}}
 </style>
 </head>
 <body>
 <header>
-<p class="eyebrow">ESPE · Matemática · Capítulo 1</p>
-<h1>Conjuntos</h1>
-<p>Construye conjuntos con fichas y comprueba tus ideas en diagramas de Venn.</p>
-<nav id="chapters" aria-label="Temas del simulador"></nav>
+<div class="masthead">
+<div><p class="eyebrow">Simulador 1.2</p><h1>Diagramas de Venn interactivos</h1></div>
+<div class="chapter-badge"><strong>Capítulo 1 · Lógica matemática y conjuntos</strong><br>ESPE · v1.1<br><button type="button" class="theme" data-action="theme" id="theme">Modo claro</button></div>
+</div>
+<nav id="chapters" class="primary-nav" aria-label="Temas del simulador"></nav>
 </header>
 <main id="lesson"></main>
-<footer>Proyecto CE-GP-0037-2025 · Grupo 1 · Matemática (Álgebra) · Basado en el sílabo y el material de Conjuntos de la ESPE.</footer>
+<footer class="author">© Desarrollado por: Uriel Andrade &amp; Leidy Saraguro · Ing. en Software ESPE · Proyecto CE-GP-0037-2025</footer>
 <script>
 "use strict";
 
@@ -91,6 +103,13 @@ function notation(expr) {
 const math = value => String(value).replace(/[ABCUx]/g, c => "<var>"+c+"</var>");
 const list = values => values.length ? "{" + [...values].sort((a,b)=>a-b).join(", ") + "}" : "∅";
 const groups = initial.map(values=>new Set(values));
+const scenarios = [
+  {label:"Zona común", a:[2,4,6,8], b:[3,6,7,8], operation:1, description:"Busca las fichas que el diagrama coloca dentro de ambos círculos."},
+  {label:"Solo en A", a:[2,4,6,8], b:[3,6,7,8], operation:2, description:"Empieza mirando A y retira lo que también pertenece a B."},
+  {label:"Fuera de B", a:[2,4,6,8], b:[3,6,7,8], operation:5, description:"Recorre todo U. Las fichas pueden estar en A o fuera de ambos, siempre que queden fuera de B."},
+  {label:"Conjuntos disjuntos", a:[1,2], b:[5,6], operation:1, description:"Los círculos dibujan las regiones posibles. Una región puede verse en el papel y contener cero fichas. Sombrea la intersección y observa qué resultado tiene."}
+];
+let scenario = -1;
 const activeU = new Set(universe);
 const current = [new Set([2,4,6,8]),new Set([2,4,6,8])];
 const notationSet = new Set();
@@ -99,6 +118,7 @@ let operation = 0;
 let mode = "explore";
 let picked = new Set();
 let checked = false;
+let checkNotice = "";
 let selectedLaw = 0;
 let step = 0;
 const lawGroups = initial.map(values=>new Set(values));
@@ -107,6 +127,27 @@ const practice = new Set();
 const infinity = [2,4,6,8];
 let ruleVisible = false;
 let renderSerial = 0;
+let theme = "dark";
+try { if (typeof localStorage !== "undefined" && localStorage.getItem("conjuntos-tema")==="light") theme="light"; } catch {}
+const lessonTabs = [0,0,0];
+const answers = new Map();
+const units = [
+  [
+    { title:"Elementos y pertenencia", question:"Con U = {1, 2, 3, 4} y A = {2, 4}, ¿cuál afirmación es correcta?", visual:["U contiene 1, 2, 3 y 4","2","∈ A"], options:["2 ∈ A","3 ∈ A","{2} ∈ A"], correct:0, why:["Bien visto. La ficha 2 está dentro de A, por eso usamos ∈.","La ficha 3 está en el universo y quedó fuera del círculo A. Busca una ficha dentro de A.","Las llaves convierten 2 en un conjunto. Busca la ficha sola dentro de A."], intro:"El rectángulo U contiene todo lo que podemos elegir. El círculo A encierra las fichas que pertenecen al conjunto." },
+    { title:"De la lista a la regla", question:"En U = {1, 2, 3, 4}, ¿qué regla produce A = {2, 4}?", visual:["{2, 4}","⇄","x es par"], options:["x es impar","x es par","x es mayor que 2"], correct:1, why:["Si eliges los impares obtienes {1, 3}. Revisa qué tienen en común 2 y 4.","¡Exacto! Al evaluar la regla sobre U aparecen 2 y 4. La lista y la regla describen el mismo A.","Esa regla incluiría 3 y dejaría fuera 2. Prueba la condición con cada ficha."], intro:"Por extensión escribes cada elemento. Por comprensión escribes una regla y el universo en el que la aplicas." },
+    { title:"Finito, infinito y vacío", question:"¿Cuántas fichas hay en el conjunto vacío?", visual:["{2, 4}","∅","2, 4, 6, …"], options:["Una, la ficha 0","Ninguna","Infinitas"], correct:1, why:["El 0 sería un elemento si estuviera escrito como {0}. El símbolo ∅ indica que no hay fichas.","Así es. El vacío tiene cero elementos; también es un conjunto finito.","La lista que puede continuar es infinita. Mira el conjunto ∅: no contiene ninguna ficha."], intro:"Un conjunto finito puede contarse por completo. El infinito sigue una regla sin agotarse. El vacío tiene cero elementos." },
+    { title:"Conjunto de partes", question:"¿Cuántos subconjuntos se pueden formar con {2, 4}?", visual:["{2, 4}","→","∅ · {2} · {4} · {2, 4}"], options:["Dos","Tres","Cuatro"], correct:2, why:["Ya encontraste las dos opciones de una ficha. Agrega la elección de ninguna y de ambas.","Te falta una posibilidad. Revisa que el vacío y el conjunto entero también sean subconjuntos.","¡Logrado! Dos decisiones, incluir o dejar fuera cada ficha, dan cuatro subconjuntos."], intro:"Un subconjunto se forma eligiendo cero, algunas o todas las fichas de un conjunto. El conjunto de partes reúne todas esas elecciones." }
+  ],
+  [
+    { title:"Igualdad", question:"¿Es {2, 4, 6} igual a {6, 2, 4}?", visual:["{2, 4, 6}","⇄","{6, 2, 4}"], options:["Sí, las fichas coinciden","No, el orden cambió","No, sus nombres son distintos"], correct:0, why:["¡Exacto! Podemos emparejar cada ficha en ambos sentidos. El orden no cambia el conjunto.","Prueba emparejar 2 con 2, 4 con 4 y 6 con 6. Todas las fichas siguen ahí.","Los nombres identifican los conjuntos. Compara los elementos para decidir si son iguales."], intro:"Dos conjuntos son iguales cuando tienen exactamente los mismos elementos. Reordenarlos no cambia qué fichas hay." },
+    { title:"Inclusión y contraejemplo", question:"Si A = {2, 4} y B = {4, 6}, ¿qué ficha demuestra que A no está incluido en B?", visual:["A = {2, 4}","→","B = {4, 6}"], options:["4","6","2"], correct:2, why:["El 4 aparece en ambos. Busca una ficha de A que quede fuera de B.","El 6 está en B. Empieza por las fichas de A, porque queremos verificar A ⊆ B.","¡Encontraste el contraejemplo! El 2 está en A y falta en B; una sola ficha basta."], intro:"Para comprobar A ⊆ B, recorre las fichas de A. Cada una debe aparecer en B. Si una falta, señala cuál." },
+    { title:"Pertenencia, inclusión y vacío", question:"¿Qué símbolo completa ∅ __ A para cualquier conjunto A?", visual:["∅","⊆","A"], options:["∈","⊆","="], correct:1, why:["∈ hablaría del vacío como un elemento. Aquí comparamos dos conjuntos.","Correcto. El vacío no tiene ninguna ficha que pueda quedar fuera de A.","Solo coinciden cuando A también es vacío. La inclusión sí se cumple en todos los casos."], intro:"Usa ∈ para indicar pertenencia y ⊆ para comparar dos conjuntos. El vacío es subconjunto de cualquier conjunto." }
+  ],
+  [
+    { title:"Leer el diagrama", question:"Si una ficha está en A y también en B, ¿dónde la pondrías?", visual:["A","∩","B"], options:["En la zona común","Solo en A","Fuera de ambos"], correct:0, why:["¡Bien! El cruce muestra las fichas que cumplen las dos condiciones a la vez.","La zona exclusiva de A descarta las fichas que también están en B. Busca el cruce.","Fuera de ambos van las fichas que no pertenecen a ninguno. Aquí la ficha pertenece a los dos."], intro:"Cada punto del rectángulo representa una región del universo. Los círculos muestran los conjuntos; el cruce corresponde a pertenecer a ambos." },
+    { title:"Elegir la operación", question:"Si busco las fichas de A que quedan fuera de B, ¿qué elijo?", visual:["A","∖","B"], options:["Unión","Diferencia A ∖ B","Complemento de A"], correct:1, why:["La unión incluye también fichas de B. Aquí solo partimos de A.","¡Eso es! Empieza en A y retira la zona que comparte con B.","El complemento de A busca todo lo que queda fuera de A. Aquí empieza dentro de A."], intro:"Unión reúne, intersección conserva lo común, diferencia retira del primero lo que comparte con el segundo y complemento mira afuera dentro de U." }
+  ]
+];
 const chapters = ["1.4 · Notación y determinación","1.5 · Igualdad e inclusión","1.6 · Operaciones y propiedades"];
 
 function button(action, label, pressed) {
@@ -132,7 +173,7 @@ const geometry = {
   2:{circles:[[191,126,95],[309,126,95]],labels:[[134,68],[365,68]],points:[[44,204],[145,145],[355,145],[250,128]]},
   3:{circles:[[192,101,82],[308,101,82],[250,165,82]],labels:[[130,59],[367,59],[250,232]],points:[[43,205],[145,91],[355,91],[250,65],[250,211],[197,150],[303,150],[250,124]]}
 };
-function diagram(sets, scope, select, interactive = false, correct = null) {
+function diagram(sets, scope, select, interactive = false, correct = null, pins = []) {
   const count = sets.length;
   const {circles,labels,points} = geometry[count];
   const id = "venn"+(++renderSerial);
@@ -142,33 +183,82 @@ function diagram(sets, scope, select, interactive = false, correct = null) {
     '<mask id="'+id+'outside'+i+'" maskUnits="userSpaceOnUse" x="0" y="0" width="500" height="260"><rect width="500" height="260" fill="white"/><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="black"/></mask>'
   ).join("");
   const layers = atoms.filter(mask=>select(mask) || (correct && correct(mask))).map(mask=>{
-    const fill = !correct ? "#157555" : select(mask) && correct(mask) ? "#157555" : select(mask) ? "#9a3654" : "#775920";
+    const palette = theme==="light"?["#a5e4ce","#fac2d2","#ffe1a0"]:["#14634c","#82324a","#70531e"];
+    const fill = !correct || (select(mask) && correct(mask)) ? palette[0] : select(mask) ? palette[1] : palette[2];
     return circles.reduce((body,_,i)=>{
       const inside = Boolean(mask & (1<<i));
       return '<g '+(inside ? "clip-path" : "mask")+'="url(#'+id+(inside?"inside":"outside")+i+')">'+body+'</g>';
     },'<rect x="6" y="6" width="488" height="248" fill="'+fill+'"/>');
   }).join("");
-  const outlines = circles.map(([x,y,r],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" stroke="'+colors[i]+'" stroke-width="3"/>'+
+  const colors = theme==="light" ? ["#00648c","#805000","#6946a6"] : ["#38bdf8","#fbbf24","#a78bfa"];
+  const outlines = circles.map(([x,y,r],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" class="set-outline" pathLength="1" fill="none" stroke="'+colors[i]+'" stroke-width="3"/>'+
     '<text x="'+labels[i][0]+'" y="'+labels[i][1]+'" fill="'+colors[i]+'" font-style="italic" font-size="22">'+ "ABC"[i]+'</text>').join("");
   const tokens = points.map(([x,y],mask)=>{
-    const content = [...scope].filter(n=>signature(n,sets)===mask).join(" · ");
-    return '<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="white" font-size="15">'+(content||"·")+'</text>';
+    const values = [...scope].sort((a,b)=>a-b).filter(n=>signature(n,sets)===mask);
+    const lines = values.length ? Array.from({length:Math.ceil(values.length/3)},(_,i)=>values.slice(i*3,i*3+3).join(" · ")) : ["·"];
+    const accent=interactive && correct ? select(mask)&&correct(mask) ? "✓" : select(mask) ? "×" : correct(mask) ? "+" : "" : select(mask) ? "•" : "";
+    const pin = pins.includes(mask) || (interactive && (select(mask) || (correct && correct(mask))));
+    const marker = pin ? '<circle cx="'+x+'" cy="'+(y-24)+'" r="10" fill="var(--panel)" stroke="var(--a)" stroke-width="2"/><text x="'+x+'" y="'+(y-20)+'" text-anchor="middle" fill="var(--ink)" font-size="12">'+(accent||"↓")+'</text>' : "";
+    return marker+lines.map((line,i)=>'<text x="'+x+'" y="'+(y+15*(i-(lines.length-1)/2))+'" text-anchor="middle" fill="var(--ink)" font-size="15">'+line+'</text>').join("");
   }).join("");
-  return '<svg viewBox="0 0 500 260" role="img" aria-label="Diagrama de Venn. Las regiones se pueden identificar en los controles o en las listas de resultados."'+(interactive?' data-pick="true"':'')+'><defs>'+clips+'</defs><rect x="6" y="6" width="488" height="248" rx="8" fill="#0a1322" stroke="#7191b2"/>'+layers+outlines+tokens+'<text x="22" y="32" font-style="italic" fill="white">U</text></svg>';
+  return '<svg viewBox="0 0 500 260" role="img" aria-label="Diagrama de Venn. Las regiones se pueden identificar en los controles o en las listas de resultados."'+(interactive?' data-pick="true"':'')+'><defs>'+clips+'</defs><rect x="6" y="6" width="488" height="248" rx="8" fill="var(--diagram)" stroke="#7191b2"/>'+layers+outlines+tokens+'<text x="22" y="32" font-style="italic" fill="var(--ink)">U</text></svg>';
+}
+
+function teachingArt(pageNumber, index) {
+  if(pageNumber===0 && index===3) {
+    const leaves=["∅","{2}","{4}","{2, 4}"];
+    return '<svg viewBox="0 0 500 180" role="img" aria-label="Árbol de elecciones: ninguna ficha, solo 2, solo 4 o ambas">'+
+      '<rect x="200" y="14" width="100" height="34" rx="8" fill="var(--selected)" stroke="var(--a)" stroke-width="2"/>'+
+      '<text x="250" y="37" fill="var(--ink)" text-anchor="middle">{2, 4}</text>'+
+      leaves.map((label,i)=>{
+        const x=67+122*i;
+        return '<path d="M250 52 Q250 83 '+x+' 104" fill="none" stroke="var(--a)" stroke-width="2"/>'+
+          '<path d="M'+(x-5)+' 97 L'+x+' 104 L'+(x+5)+' 97" fill="none" stroke="var(--a)" stroke-width="2"/>'+
+          '<rect x="'+(x-43)+'" y="109" width="86" height="38" rx="8" fill="var(--panel)" stroke="var(--line)"/>'+
+          '<text x="'+x+'" y="134" text-anchor="middle" fill="var(--ink)">'+label+'</text>';
+      }).join("")+'</svg>';
+  }
+  if(pageNumber===0 && index===0) return diagram([new Set([2,4])],[1,2,3,4],r=>r===1,false,null,[1]);
+  if(pageNumber===1 && index===1) return diagram([new Set([2,4]),new Set([4,6])],[2,4,6],r=>r===1,false,null,[1]);
+  if(pageNumber===2 && index===0) return diagram(initial.slice(0,2).map(values=>new Set(values)),universe,r=>r===3,false,null,[3]);
+  return "";
+}
+
+function guided(pageNumber) {
+  const topics=units[pageNumber];
+  const index=lessonTabs[pageNumber];
+  const item=topics[index];
+  if (!item) return "";
+  const key=pageNumber+":"+index;
+  const answer=answers.get(key);
+  const done=answer===item.correct;
+  const artwork=teachingArt(pageNumber,index);
+  return '<div class="guide motion"><section class="panel"><p class="signal">Aprende · '+(index+1)+' de '+topics.length+'</p><h3>'+item.title+'</h3><p>'+item.intro+'</p>'+
+    '<div class="flow" aria-label="Ejemplo visual">'+item.visual.map((tile,i)=>'<span class="'+(tile==="→"||tile==="⇄"||tile==="∩"||tile==="∖"?'arrow':'tile '+(i===1?'ring':'focus-tile'))+'">'+tile+'</span>').join("")+'</div>'+
+    (artwork?'<div class="lesson-art">'+artwork+'</div>':"")+
+    '<p class="callout">'+(["↓ Manipula las fichas y mira dónde quedan.","↓ Cambia las fichas y compara ambas direcciones.","→ Aplícalo en el laboratorio de Venn."][pageNumber])+'</p></section>'+
+    '<section class="panel"><p class="signal">Piensa y comprueba</p><h3>'+item.question+'</h3><div class="chips">'+item.options.map((option,i)=>button("answer:"+i,option,answer===i)).join("")+'</div>'+
+    '<p class="answer guide-feedback '+(answer===undefined?'':done?'good':'bad')+'" aria-live="polite">'+(answer===undefined?'Elige una opción para ver la explicación.':item.why[answer])+'</p></section></div>';
+}
+
+function lessonTrack(pageNumber) {
+  const options=units[pageNumber].map(item=>item.title);
+  if(pageNumber===2) options.push("Laboratorio de Venn","Leyes paso a paso");
+  return '<nav class="track" aria-label="Actividades de este tema">'+options.map((title,i)=>button("topic:"+i,title,lessonTabs[pageNumber]===i)).join("")+'</nav>';
 }
 
 function notationPage() {
   const selected = [...notationSet];
   const matches = selected.length===4 && selected.every(n=>n%2===0);
   const parts = [[],[2],[4],[2,4]];
-  return '<h2>1.4 · Notación y determinación de conjuntos</h2><div class="layout">'+
+  return '<h2>1.4 · Notación y determinación de conjuntos</h2>'+lessonTrack(0)+guided(0)+'<div class="layout"'+(lessonTabs[0]>1?' hidden':'')+'>'+
     '<section class="panel"><h3>Forma A</h3><p>Selecciona del universo únicamente las fichas pares.</p>'+fichas(universe,notationSet,"notation")+
     '<div class="controls">'+button("empty","Vaciar A")+button("rule",ruleVisible?"Ocultar regla":"Ver la regla")+'</div>'+
-    '<p class="answer math"><var>A</var> = '+list(selected)+'</p><p class="muted">'+(selected.length?'Ejemplo de pertenencia: '+selected[0]+' ∈ A.':'El conjunto vacío no contiene elementos.')+'</p></section>'+
+    '<div class="choice-result"><span class="arrow">→</span><span class="math"><var>A</var> = '+list(selected)+'</span></div><p class="answer '+(matches?'good':selected.some(x=>x%2)?'bad':'')+'" aria-live="polite">'+(matches?'¡Listo! Elegiste las cuatro fichas pares de U.':selected.some(x=>x%2)?'Vas bien probando las fichas. Retira '+selected.filter(x=>x%2).join(", ")+' porque al dividirlas para 2 queda residuo.':selected.length?'Cada ficha seleccionada aparece dentro de A. Aún puedes buscar más pares.':'El círculo está vacío. Pulsa la ficha 2 para ver cómo entra en A.')+'</p></section>'+
     '<section class="diagram">'+diagram([notationSet],universe,r=>notationSet.size>0 && Boolean(r&1))+
     (ruleVisible?'<p class="math"><var>A</var> = {<var>x</var> ∈ <var>U</var> | <var>x</var> es par}</p><p class="'+(matches?'good':'muted')+'">'+(matches?'La lista y la regla describen el mismo conjunto.':'Selecciona todas las fichas pares del universo y retira las impares.')+'</p>':'<p class="muted">Por extensión enumeras los elementos. Por comprensión indicas la condición que deben cumplir.</p>')+'</section></div>'+
-    '<div class="compare next"><section class="panel"><h3>Finito e infinito</h3><p>El conjunto de pares de U es finito. Los enteros positivos pares siguen la regla 2, 4, 6, …</p><p class="math">'+infinity.join(", ")+' …</p><p class="muted">La regla suma 2 a cada término y puede continuar indefinidamente.</p>'+button("more","Mostrar cuatro términos más")+'</section>'+
-    '<section class="panel"><h3>Conjunto de partes</h3><p>Marca todos los subconjuntos de {2, 4}. Piensa qué fichas se pueden elegir.</p><div class="chips">'+[...parts,[6],[2,6]].map((set,i)=>button("power:"+i,list(set),power.has(i))).join("")+'</div><p class="answer '+(power.size===4&&[0,1,2,3].every(i=>power.has(i))?'good':'')+'" aria-live="polite">'+(power.size===4&&[0,1,2,3].every(i=>power.has(i))?'Encontraste los cuatro, incluido el vacío y el conjunto entero.':power.has(4)||power.has(5)?'Revisa las opciones con 6. Esa ficha no pertenece al conjunto de partida.':'El vacío cuenta. Cada ficha original se puede incluir o dejar afuera.')+'</p></section></div>';
+    '<div class="next"><section class="panel"'+(lessonTabs[0]!==2?' hidden':'')+'><h3>Finito e infinito</h3><p>El conjunto de pares de U es finito. Los enteros positivos pares siguen la regla 2, 4, 6, …</p><p class="math">'+infinity.join(", ")+' …</p><p class="muted">La regla suma 2 a cada término y puede continuar indefinidamente.</p>'+button("more","Mostrar cuatro términos más")+'</section>'+
+    '<section class="panel"'+(lessonTabs[0]!==3?' hidden':'')+'><h3>Conjunto de partes</h3><p>Marca todos los subconjuntos de {2, 4}. Piensa qué fichas se pueden elegir.</p><div class="chips">'+[...parts,[6],[2,6]].map((set,i)=>button("power:"+i,list(set),power.has(i))).join("")+'</div><p class="answer '+(power.size===4&&[0,1,2,3].every(i=>power.has(i))?'good':'')+'" aria-live="polite">'+(power.size===4&&[0,1,2,3].every(i=>power.has(i))?'Encontraste los cuatro, incluido el vacío y el conjunto entero.':power.has(4)||power.has(5)?'Vas bien al revisar ficha por ficha. Retira las opciones con 6: esa ficha queda fuera de {2, 4}.':'El vacío cuenta. Cada ficha original se puede incluir o dejar afuera.')+'</p></section></div>';
 }
 
 let relationOrder = false;
@@ -178,18 +268,18 @@ function relationPage() {
   const other = [...b].filter(n=>!a.has(n));
   const equality = !missing.length && !other.length;
   const displayB = [...b].sort((x,y)=>relationOrder?y-x:x-y);
-  return '<h2>1.5 · Relaciones entre conjuntos</h2><p>Compara las fichas de los dos conjuntos. Cambia su orden o quita una para ver qué pasa.</p><div class="layout">'+
+  return '<h2>1.5 · Relaciones entre conjuntos</h2>'+lessonTrack(1)+guided(1)+'<p>Compara las fichas de los dos conjuntos. Cambia su orden o quita una para ver qué pasa.</p><div class="layout">'+
     '<section class="panel"><h3 class="a">Fichas de <var>A</var></h3>'+fichas(universe,a,"setA")+'<p class="math"><var>A</var> = '+list([...a])+'</p><h3 class="b">Fichas de <var>B</var></h3>'+fichas(universe,b,"setB")+
     '<p class="math"><var>B</var> = '+(displayB.length?"{"+displayB.join(", ")+"}":"∅")+'</p>'+button("reorder","Invertir el orden de B",relationOrder)+'</section>'+
-    '<section class="diagram">'+diagram(current,universe,r=>r===3)+
+    '<section class="diagram">'+diagram(current,universe,r=>r===3,false,null,[...(missing.length?[1]:[]),...(other.length?[2]:[])])+
     '<p class="answer" aria-live="polite"><span class="math">'+(equality?"<var>A</var> = <var>B</var>":"<var>A</var> ≠ <var>B</var>")+'</span><br>'+ (equality?"Ambos conjuntos tienen las mismas fichas.":"Hay fichas exclusivas de uno de los conjuntos.")+
     '</p><p><span class="math"><var>A</var> '+(missing.length?"⊈":"⊆")+' <var>B</var></span> · '+(missing.length?"Contraejemplo: "+missing[0]+" pertenece a A y queda fuera de B.":"Cada elemento de A pertenece a B.")+
     '</p><p><span class="math"><var>B</var> '+(other.length?"⊈":"⊆")+' <var>A</var></span> · '+(other.length?"Contraejemplo: "+other[0]+" pertenece a B y queda fuera de A.":"Cada elemento de B pertenece a A.")+
     '</p><p class="muted">El símbolo ∈ relaciona un elemento con un conjunto. El símbolo ⊆ compara conjuntos.</p></section></div>';
 }
-let opView = "operations";
 function operationsView() {
   const [id,title,formula,hint] = operations[operation];
+  const activity = scenario>=0 ? scenarios[scenario] : null;
   const expression = expressions[id];
   const correct = r=>evaluate(expression,r);
   const selected = r=>picked.has(r);
@@ -198,18 +288,21 @@ function operationsView() {
   const missing = [0,1,2,3].filter(r=>!selected(r) && correct(r));
   const passed = !wrong.length && !missing.length;
   const result = mode==="explore" ? '<p class="answer">'+hint+'<br><span class="math">'+math(formula)+' = '+list(members)+'</span></p>' :
-    checked ? '<p class="answer '+(passed?'good':'bad')+'">'+(passed?'Correcto. '+hint:'Revisa el sombreado. '+hint+
-      (missing.length?' Falta: '+missing.map(r=>regionName(r,2)).join(" · ")+".":"")+
-      (wrong.length?' Sobra: '+wrong.map(r=>regionName(r,2)).join(" · ")+".":""))+'<br><span class="math">'+math(formula)+' = '+list(members)+'</span></p>' : '<p class="answer">Marca las regiones del diagrama y comprueba.</p>';
-  return '<div class="layout"><section class="panel"><h3>Define los conjuntos</h3><p class="muted">Elige las fichas disponibles en U y luego las que pertenecen a A y B.</p>'+
-    '<label>Universo <var>U</var></label>'+fichas(universe,activeU,"universe")+
-    '<label class="a">Conjunto <var>A</var></label>'+fichas([...activeU].sort((a,b)=>a-b),groups[0],"groupA")+
-    '<label class="b">Conjunto <var>B</var></label>'+fichas([...activeU].sort((a,b)=>a-b),groups[1],"groupB")+
-    '<label for="operation">Operación</label><select id="operation">'+operations.map((op,i)=>'<option value="'+i+'"'+(i===operation?" selected":"")+'>'+op[1]+'</option>').join("")+'</select></section>'+
-    '<section class="diagram"><div class="controls">'+button("explore","Explorar",mode==="explore")+button("challenge","Resolver un reto",mode==="challenge")+'</div>'+
+    checked ? '<p class="answer '+(passed?'good':'bad')+'">'+(passed?'¡Muy bien! Marcaste exactamente las regiones que pide la operación. '+hint:'Puedes afinar el sombreado. '+hint+
+      (missing.length?' Te falta marcar: '+missing.map(r=>regionName(r,2)).join(" · ")+".":"")+
+      (wrong.length?' Puedes quitar: '+wrong.map(r=>regionName(r,2)).join(" · ")+".":""))+'<br><span class="math">'+math(formula)+' = '+list(members)+'</span></p>' : '<p class="answer">Marca las regiones del diagrama y comprueba.</p>';
+  return '<div class="layout"><section class="panel kit"><h3>1 · Prepara las fichas</h3><p class="muted">Pulsa una ficha para añadirla o quitarla. Si sale de U, también sale de A y B.</p>'+
+    '<fieldset><legend>Universo <var>U</var></legend>'+fichas(universe,activeU,"universe")+'</fieldset>'+
+    '<fieldset><legend class="a">Conjunto <var>A</var></legend>'+fichas([...activeU].sort((a,b)=>a-b),groups[0],"groupA")+(activeU.size?'':'<p>Añade primero una ficha al universo.</p>')+'</fieldset>'+
+    '<fieldset><legend class="b">Conjunto <var>B</var></legend>'+fichas([...activeU].sort((a,b)=>a-b),groups[1],"groupB")+'</fieldset>'+
+    '<p class="callout math"><var>A</var> = '+list([...groups[0]])+'<br><var>B</var> = '+list([...groups[1]])+'</p>'+
+    '<label for="operation"><strong>2 · Elige una operación</strong></label><select id="operation">'+operations.map((op,i)=>'<option value="'+i+'"'+(i===operation?" selected":"")+'>'+op[1]+'</option>').join("")+'</select></section>'+
+    '<section class="diagram"><h3>3 · Mira el resultado o resuelve el reto</h3><div class="controls">'+button("explore","Explorar",mode==="explore")+button("challenge","Resolver un reto",mode==="challenge")+'</div>'+
+    '<div class="controls" aria-label="Retos preparados">'+scenarios.map((preset,i)=>button("scenario:"+i,preset.label,scenario===i)).join("")+'</div>'+
+    (activity?'<p class="callout">'+activity.description+'</p>':'')+
     '<h3 class="math">'+math(formula)+'</h3>'+diagram(groups.slice(0,2),activeU,mode==="explore"?correct:selected,mode==="challenge",checked?correct:null)+
-    (mode==="challenge"?'<div class="chips" aria-label="Regiones del diagrama">'+[1,3,2,0].map(r=>button("region:"+r,regionName(r,2),selected(r))).join("")+'</div><div class="controls">'+button("check","Comprobar")+button("clear","Limpiar sombreado")+'</div>':'')+
-    '<div aria-live="polite">'+result+'</div></section></div>';
+    (mode==="challenge"?'<div class="region-key" aria-label="Regiones del diagrama">'+[1,3,2,0].map(r=>button("region:"+r,regionName(r,2)+'<small>'+list(valuesOf(m=>m===r,groups,activeU))+' · '+(selected(r)?'Marcada':'Sin marcar')+'</small>',selected(r))).join("")+'</div><div class="controls">'+button("check","Comprobar")+button("clear","Limpiar sombreado")+'</div>':'')+
+    '<div aria-live="polite">'+(checkNotice?'<p class="answer bad">'+checkNotice+'</p>':'')+result+'</div></section></div>';
 }
 function lawView() {
   const [family,title,left,right,summary] = laws[selectedLaw];
@@ -218,26 +311,36 @@ function lawView() {
   const sequences = [stages(left),stages(right)];
   const max = Math.max(...sequences.map(s=>s.length));
   const complete = step>=max-1;
+  const compareResult = selectedLaw===18 ? "Compara cómo cambia el lado de partida." : "✓ Ambos lados iluminan las mismas regiones.";
+  const previous = step>0 ? button("prevStep","← Paso anterior") : "";
+  const following = complete ? "" : button("nextStep","Paso siguiente →");
   return '<section class="panel"><h3>Leyes visibles en Venn</h3><p>Elige una propiedad y sigue las operaciones de cada lado. Puedes cambiar las fichas para comprobar otro caso.</p>'+
     '<label for="law">Propiedad</label><select id="law">'+laws.map(([name,label],i)=>'<option value="'+i+'"'+(i===selectedLaw?" selected":"")+'>'+name+' · '+label+'</option>').join("")+'</select><p class="math">'+math(title)+'</p>'+
-    '<div class="controls">'+button("prevStep","Paso anterior")+button("nextStep","Paso siguiente")+button("resetLaw","Reiniciar pasos")+'</div>'+
+    '<div class="controls">'+previous+following+button("resetLaw","↺ Volver al inicio")+'</div>'+
     '<p aria-live="polite">Paso '+(step+1)+' de '+max+' · '+family+'</p><div class="compare">'+sequences.map((sequence,i)=>{
       const stage = sequence[Math.min(step,sequence.length-1)];
       const result = r=>evaluate(stage,r);
       return '<div class="diagram"><h3>'+(i===0?'Lado izquierdo':'Lado derecho')+'</h3><p class="math">'+math(notation(stage))+'</p>'+diagram(sets,universe,result)+
         '<p class="math">'+list(valuesOf(result,sets,universe))+'</p></div>';
-    }).join("")+'</div><p class="answer" aria-live="polite">'+(complete?summary:"Avanza para ver cómo cambia la región en cada lado.")+'</p>'+
+    }).join("")+'</div><p class="answer" aria-live="polite">'+(complete?compareResult+" "+summary:"Avanza para ver qué fichas entran o salen de cada lado.")+'</p>'+
     '<details><summary>Cambiar fichas de los conjuntos de esta ley</summary>'+sets.map((set,i)=>'<h4><var>'+"ABC"[i]+'</var></h4>'+fichas(universe,set,"law"+i)).join("")+'</details></section>';
 }
 function operationsPage() {
-  return '<h2>1.6 · Operaciones con conjuntos</h2><div class="controls">'+button("operations","Operaciones de Venn",opView==="operations")+button("laws","Leyes de conjuntos",opView==="laws")+'</div>'+
-  (opView==="operations"?operationsView():lawView());
+  if(lessonTabs[2]<2) return '<h2>1.6 · Operaciones con conjuntos</h2>'+lessonTrack(2)+guided(2)+(lessonTabs[2]===0?'<section class="diagram">'+diagram(groups.slice(0,2),activeU,r=>r===3)+'<p class="diagram-note">↑ El cruce iluminado reúne las fichas de A y B.</p></section>':'<div class="compare"><section class="diagram">'+diagram(groups.slice(0,2),activeU,r=>r===1)+'<p class="diagram-note">↑ A ∖ B conserva solo A.</p></section><section class="diagram">'+diagram(groups.slice(0,2),activeU,r=>r===2)+'<p class="diagram-note">↑ B ∖ A conserva solo B.</p></section></div>');
+  return '<h2>1.6 · Operaciones con conjuntos</h2>'+lessonTrack(2)+(lessonTabs[2]===2?operationsView():lawView());
 }
 
 function render(action) {
+  document.documentElement.dataset.theme=theme;
+  document.getElementById("theme").textContent=theme==="dark"?"☀ Modo claro":"☾ Modo oscuro";
   const chaptersNav = document.getElementById("chapters");
   chaptersNav.innerHTML = chapters.map((label,i)=>button("page:"+i,label,i===page)).join("");
-  document.getElementById("lesson").innerHTML = [notationPage,relationPage,operationsPage][page]()+ (page<2?'<div class="next">'+button("page:"+(page+1),"Continuar a "+chapters[page+1])+'</div>':"");
+  const last = page===2 ? 3 : units[page].length-1;
+  const index = lessonTabs[page];
+  const next = index<last ? button("topic:"+(index+1),"Siguiente actividad →") :
+    page<2 ? button("page:"+(page+1),"Continuar a "+chapters[page+1]+" →") : "";
+  document.getElementById("lesson").innerHTML = [notationPage,relationPage,operationsPage][page]()+
+    '<div class="nav-next">'+(index>0?button("topic:"+(index-1),"← Actividad anterior"):"")+next+'</div>';
   if (action) {
     const same = [...document.querySelectorAll("[data-action]")].find(el=>el.dataset.action===action);
     if (same) same.focus({preventScroll:true});
@@ -250,7 +353,14 @@ function toggle(set,x) {
 function dispatch(action) {
   const [key,arg] = action.split(":");
   const n = Number(arg);
+  checkNotice="";
   switch (key) {
+    case "theme":
+      theme=theme==="dark"?"light":"dark";
+      try { localStorage.setItem("conjuntos-tema",theme); } catch {}
+      break;
+    case "topic": lessonTabs[page]=n; break;
+    case "answer": answers.set(page+":"+lessonTabs[page],n); break;
     case "page": page=n; break;
     case "notation": toggle(notationSet,n); break;
     case "empty": notationSet.clear(); break;
@@ -260,13 +370,22 @@ function dispatch(action) {
     case "setA": toggle(current[0],n); break;
     case "setB": toggle(current[1],n); break;
     case "reorder": relationOrder=!relationOrder; break;
-    case "universe": toggle(activeU,n); if(!activeU.has(n)) groups.forEach(g=>g.delete(n)); checked=false; break;
-    case "groupA": toggle(groups[0],n); checked=false; break;
-    case "groupB": toggle(groups[1],n); checked=false; break;
-    case "operations": case "laws": opView=key; break;
+    case "scenario": {
+      const preset=scenarios[n];
+      scenario=n;
+      activeU.clear(); universe.forEach(x=>activeU.add(x));
+      [preset.a,preset.b].forEach((values,i)=>{
+        groups[i].clear(); values.forEach(x=>groups[i].add(x));
+      });
+      operation=preset.operation;mode="challenge";checked=false;picked.clear();
+      break;
+    }
+    case "universe": scenario=-1; toggle(activeU,n); if(!activeU.has(n)) groups.forEach(g=>g.delete(n)); checked=false; break;
+    case "groupA": scenario=-1; toggle(groups[0],n); checked=false; break;
+    case "groupB": scenario=-1; toggle(groups[1],n); checked=false; break;
     case "explore": case "challenge": mode=key;checked=false;picked.clear();break;
     case "region": toggle(picked,n);checked=false;break;
-    case "check": checked=true;break;
+    case "check": checked=picked.size>0; if(!checked) checkNotice="Marca al menos una región antes de comprobar. Si una zona carece de fichas, puedes sombrearla igualmente: estás eligiendo una región."; break;
     case "clear": picked.clear();checked=false;break;
     case "prevStep": step=Math.max(0,step-1);break;
     case "nextStep": step=Math.min(step+1,Math.max(...laws[selectedLaw].slice(2,4).map(x=>stages(x).length))-1);break;
@@ -279,7 +398,7 @@ function dispatch(action) {
     const control = document.querySelector('[data-action="'+action+'"]');
     if (control) control.focus({preventScroll:true});
   }
-  if(key==="page") window.scrollTo(0,0);
+  if(key==="page" || key==="topic") window.scrollTo(0,0);
 }
 if (typeof document !== "undefined") {
   document.addEventListener("click",event=>{
@@ -293,8 +412,9 @@ if (typeof document !== "undefined") {
     dispatch("region:"+region);
   });
   document.addEventListener("change",event=>{
+    checkNotice="";
     if(event.target.id==="operation") {
-      operation=Number(event.target.value);picked.clear();checked=false;
+      operation=Number(event.target.value);scenario=-1;picked.clear();checked=false;
     } else if(event.target.id==="law") {
       selectedLaw=Number(event.target.value);step=0;
     } else return;
