@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conjuntos · Matemática ESPE</title>
+<style>
+:root{color-scheme:dark;--bg:#070b14;--panel:#101a2b;--ink:#f1f5ff;--muted:#afc1da;--a:#38bdf8;--b:#fbbf24;--c:#a78bfa;--ok:#34d399;--error:#fb7185}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 "Segoe UI",system-ui,sans-serif} main,header,footer{max-width:1080px;margin:auto;padding:1rem} header{padding-top:2rem} h1,h2,h3,p{margin:0 0 .7rem} h1{font-size:clamp(2rem,6vw,3.4rem)} .eyebrow,.muted{color:var(--muted)} var,.math{font-family:Cambria,"Times New Roman",serif} .math{font-size:1.35rem} .math var{font-size:inherit} nav,.controls,.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0} button,select,input{font:inherit;color:inherit;background:#17283e;border:1px solid #526c8b;border-radius:.55rem;padding:.45rem .7rem} button,select{cursor:pointer} button:hover{background:#263f5c} button[aria-pressed=true]{background:#174860;border-color:var(--a);box-shadow:inset 0 -3px var(--a)} :focus-visible{outline:3px solid var(--b);outline-offset:3px} a{color:var(--a)} .panel,.diagram{background:var(--panel);border:1px solid #304963;border-radius:1rem;padding:1rem} .layout,.compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start} .layout{grid-template-columns:minmax(0,2fr) minmax(0,3fr)} label{display:block;margin:.45rem 0} label input{max-width:100%} svg{display:block;width:100%;height:auto;background:#0a1322;border-radius:.6rem} svg[data-pick]{cursor:crosshair;touch-action:manipulation} .answer{min-height:3rem;padding:.65rem;background:#0a1322;border-radius:.5rem} .good{color:var(--ok)} .bad{color:var(--error)} .a{color:var(--a)} .b{color:var(--b)} .c{color:var(--c)} .next{margin-top:1.2rem} footer{color:var(--muted);font-size:.9rem}
+@media(max-width:740px){.layout,.compare{grid-template-columns:1fr} main,header,footer{padding-inline:.75rem}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow">ESPE · Matemática · Capítulo 1</p>
+<h1>Conjuntos</h1>
+<p>Construye conjuntos con fichas y comprueba tus ideas en diagramas de Venn.</p>
+<nav id="chapters" aria-label="Temas del simulador"></nav>
+</header>
+<main id="lesson"></main>
+<footer>Proyecto CE-GP-0037-2025 · Grupo 1 · Matemática (Álgebra) · Basado en el sílabo y el material de Conjuntos de la ESPE.</footer>
+<script>
+"use strict";
+
+const universe = [1,2,3,4,5,6,7,8];
+const initial = [[2,4,6,8],[3,6,7,8],[4,5,6,7]];
+const colors = ["#38bdf8","#fbbf24","#a78bfa"];
+const operations = [
+  ["union","Unión","A ∪ B","Incluye las regiones de A o de B, incluida la zona común.",3],
+  ["intersection","Intersección","A ∩ B","Marca solo la región común a A y B.",3],
+  ["difference","Diferencia A ∖ B","A ∖ B","Marca la región de A que queda fuera de B.",3],
+  ["reverse","Diferencia B ∖ A","B ∖ A","Marca la región de B que queda fuera de A.",3],
+  ["complementA","Complemento de A","Aᶜ","Marca todas las regiones del universo que quedan fuera de A.",3],
+  ["complementB","Complemento de B","Bᶜ","Marca todas las regiones del universo que quedan fuera de B.",3],
+];
+
+// Expressions use membership logic. The same evaluator drives diagrams, answers and laws.
+const expressions = {
+  union:["or","A","B"], intersection:["and","A","B"],
+  difference:["diff","A","B"], reverse:["diff","B","A"],
+  complementA:["not","A"], complementB:["not","B"]
+};
+const and = (a,b) => ["and",a,b];
+const or = (a,b) => ["or",a,b];
+const not = a => ["not",a];
+const laws = [
+  ["Idempotencia","A ∪ A = A",or("A","A"),"A","Repetir A en la unión conserva la misma región."],
+  ["Idempotencia","A ∩ A = A",and("A","A"),"A","Toda ficha de A está en A y en A."],
+  ["Identidad","A ∪ ∅ = A",or("A","∅"),"A","El vacío carece de fichas para agregar."],
+  ["Identidad","A ∩ ∅ = ∅",and("A","∅"),"∅","El vacío carece de fichas para compartir."],
+  ["Identidad","A ∪ U = U",or("A","U"),"U","U ya incluye todas las fichas de A."],
+  ["Identidad","A ∩ U = A",and("A","U"),"A","Todas las fichas de A pertenecen a U."],
+  ["Complemento","A ∪ Aᶜ = U",or("A",not("A")),"U","Las regiones interiores y exteriores de A cubren U."],
+  ["Complemento","A ∩ Aᶜ = ∅",and("A",not("A")),"∅","Cada región queda dentro o fuera de A."],
+  ["Involución","(Aᶜ)ᶜ = A",not(not("A")),"A","La segunda inversión restaura el interior de A."],
+  ["Absorción","A ∪ (A ∩ B) = A",or("A",and("A","B")),"A","La zona común ya está contenida en A."],
+  ["Absorción","A ∩ (A ∪ B) = A",and("A",or("A","B")),"A","La unión contiene todo A y el último paso conserva solo A."],
+  ["Asociatividad","A ∪ (B ∪ C) = (A ∪ B) ∪ C",or("A",or("B","C")),or(or("A","B"),"C"),"Los dos lados reúnen las fichas que están en al menos un conjunto."],
+  ["Asociatividad","A ∩ (B ∩ C) = (A ∩ B) ∩ C",and("A",and("B","C")),and(and("A","B"),"C"),"Los dos lados conservan únicamente las fichas comunes a los tres."],
+  ["Distributividad","A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)",or("A",and("B","C")),and(or("A","B"),or("A","C")),"Quedan las fichas de A y las que están a la vez en B y C."],
+  ["Distributividad","A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)",and("A",or("B","C")),or(and("A","B"),and("A","C")),"Cada ficha final está en A y en al menos uno de los otros conjuntos."],
+  ["De Morgan","(A ∪ B)ᶜ = Aᶜ ∩ Bᶜ",not(or("A","B")),and(not("A"),not("B")),"Solo queda lo que está fuera de ambos conjuntos."],
+  ["De Morgan","(A ∩ B)ᶜ = Aᶜ ∪ Bᶜ",not(and("A","B")),or(not("A"),not("B")),"Se conserva todo excepto la zona común."],
+  ["Diferencia","A ∖ B = A ∩ Bᶜ",expressions.difference,and("A",not("B")),"Se conserva la parte de A que queda fuera de B."],
+  ["Diferencia","¿Qué cambia al invertir A ∖ B?",expressions.difference,expressions.reverse,"A ∖ B mira la zona exclusiva de A; B ∖ A mira la de B. Si A y B son iguales, ambos resultados son vacíos."],
+  ["Complemento","∅ᶜ = U",not("∅"),"U","Todo el universo queda fuera del vacío."],
+  ["Complemento","Uᶜ = ∅",not("U"),"∅","Dentro de U no hay ninguna región exterior a U."]
+];
+
+function evaluate(expr, membership) {
+  if (typeof expr === "string") {
+    return expr === "U" || (expr !== "∅" && Boolean(membership & (1 << "ABC".indexOf(expr))));
+  }
+  const [op,left,right] = expr;
+  const a = evaluate(left,membership);
+  if (op === "not") return !a;
+  const b = evaluate(right,membership);
+  if (op === "or") return a || b;
+  if (op === "and") return a && b;
+  return a && !b;
+}
+function stages(expr) {
+  return typeof expr === "string" ? [expr] : [...expr.slice(1).flatMap(stages),expr];
+}
+function notation(expr) {
+  if (typeof expr === "string") return expr;
+  const [op,a,b] = expr;
+  if (op === "not") return notation(a) + "ᶜ";
+  return "(" + notation(a) + ({and:" ∩ ",or:" ∪ ",diff:" ∖ "}[op]) + notation(b) + ")";
+}
+const math = value => String(value).replace(/[ABCUx]/g, c => "<var>"+c+"</var>");
+const list = values => values.length ? "{" + [...values].sort((a,b)=>a-b).join(", ") + "}" : "∅";
+const groups = initial.map(values=>new Set(values));
+const activeU = new Set(universe);
+const current = [new Set([2,4,6,8]),new Set([2,4,6,8])];
+const notationSet = new Set();
+let page = 0;
+let operation = 0;
+let mode = "explore";
+let picked = new Set();
+let checked = false;
+let selectedLaw = 0;
+let step = 0;
+const lawGroups = initial.map(values=>new Set(values));
+const power = new Set();
+const practice = new Set();
+const infinity = [2,4,6,8];
+let ruleVisible = false;
+let renderSerial = 0;
+const chapters = ["1.4 · Notación y determinación","1.5 · Igualdad e inclusión","1.6 · Operaciones y propiedades"];
+
+function button(action, label, pressed) {
+  const state = pressed === undefined ? "" : ' aria-pressed="'+pressed+'"';
+  return '<button type="button" data-action="'+action+'"'+state+'>'+label+'</button>';
+}
+function fichas(values, selected, action) {
+  return '<div class="chips">'+values.map(x=>button(action+":"+x,x,selected.has(x))).join("")+'</div>';
+}
+function signature(x, sets) {
+  return sets.reduce((region,s,i)=>region | (s.has(x) ? 1<<i : 0),0);
+}
+function valuesOf(selected, sets, scope) {
+  return [...scope].filter(x=>selected(signature(x,sets)));
+}
+function regionName(mask,count) {
+  const inside = [..."ABC".slice(0,count)].filter((_,i)=>mask & (1<<i));
+  return inside.length ? inside.length===count ? "En "+inside.join(" y ") : "Solo "+inside.join(" y ") : "Fuera de "+[..."ABC".slice(0,count)].join(", ");
+}
+
+const geometry = {
+  1:{circles:[[250,128,91]],labels:[[250,68]],points:[[72,198],[250,137]]},
+  2:{circles:[[191,126,95],[309,126,95]],labels:[[134,68],[365,68]],points:[[44,204],[145,145],[355,145],[250,128]]},
+  3:{circles:[[192,101,82],[308,101,82],[250,165,82]],labels:[[130,59],[367,59],[250,232]],points:[[43,205],[145,91],[355,91],[250,65],[250,211],[197,150],[303,150],[250,124]]}
+};
+function diagram(sets, scope, select, interactive = false, correct = null) {
+  const count = sets.length;
+  const {circles,labels,points} = geometry[count];
+  const id = "venn"+(++renderSerial);
+  const atoms = Array.from({length:1<<count},(_,i)=>i);
+  const clips = circles.map(([x,y,r],i)=>
+    '<clipPath id="'+id+'inside'+i+'"><circle cx="'+x+'" cy="'+y+'" r="'+r+'"/></clipPath>'+
+    '<mask id="'+id+'outside'+i+'" maskUnits="userSpaceOnUse" x="0" y="0" width="500" height="260"><rect width="500" height="260" fill="white"/><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="black"/></mask>'
+  ).join("");
+  const layers = atoms.filter(mask=>select(mask) || (correct && correct(mask))).map(mask=>{
+    const fill = !correct ? "#157555" : select(mask) && correct(mask) ? "#157555" : select(mask) ? "#9a3654" : "#775920";
+    return circles.reduce((body,_,i)=>{
+      const inside = Boolean(mask & (1<<i));
+      return '<g '+(inside ? "clip-path" : "mask")+'="url(#'+id+(inside?"inside":"outside")+i+')">'+body+'</g>';
+    },'<rect x="6" y="6" width="488" height="248" fill="'+fill+'"/>');
+  }).join("");
+  const outlines = circles.map(([x,y,r],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" stroke="'+colors[i]+'" stroke-width="3"/>'+
+    '<text x="'+labels[i][0]+'" y="'+labels[i][1]+'" fill="'+colors[i]+'" font-style="italic" font-size="22">'+ "ABC"[i]+'</text>').join("");
+  const tokens = points.map(([x,y],mask)=>{
+    const content = [...scope].filter(n=>signature(n,sets)===mask).join(" · ");
+    return '<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="white" font-size="15">'+(content||"·")+'</text>';
+  }).join("");
+  return '<svg viewBox="0 0 500 260" role="img" aria-label="Diagrama de Venn. Las regiones se pueden identificar en los controles o en las listas de resultados."'+(interactive?' data-pick="true"':'')+'><defs>'+clips+'</defs><rect x="6" y="6" width="488" height="248" rx="8" fill="#0a1322" stroke="#7191b2"/>'+layers+outlines+tokens+'<text x="22" y="32" font-style="italic" fill="white">U</text></svg>';
+}
+
+function notationPage() {
+  const selected = [...notationSet];
+  const matches = selected.length===4 && selected.every(n=>n%2===0);
+  const parts = [[],[2],[4],[2,4]];
+  return '<h2>1.4 · Notación y determinación de conjuntos</h2><div class="layout">'+
+    '<section class="panel"><h3>Forma A</h3><p>Selecciona del universo únicamente las fichas pares.</p>'+fichas(universe,notationSet,"notation")+
+    '<div class="controls">'+button("empty","Vaciar A")+button("rule",ruleVisible?"Ocultar regla":"Ver la regla")+'</div>'+
+    '<p class="answer math"><var>A</var> = '+list(selected)+'</p><p class="muted">'+(selected.length?'Ejemplo de pertenencia: '+selected[0]+' ∈ A.':'El conjunto vacío no contiene elementos.')+'</p></section>'+
+    '<section class="diagram">'+diagram([notationSet],universe,r=>notationSet.size>0 && Boolean(r&1))+
+    (ruleVisible?'<p class="math"><var>A</var> = {<var>x</var> ∈ <var>U</var> | <var>x</var> es par}</p><p class="'+(matches?'good':'muted')+'">'+(matches?'La lista y la regla describen el mismo conjunto.':'Selecciona todas las fichas pares del universo y retira las impares.')+'</p>':'<p class="muted">Por extensión enumeras los elementos. Por comprensión indicas la condición que deben cumplir.</p>')+'</section></div>'+
+    '<div class="compare next"><section class="panel"><h3>Finito e infinito</h3><p>El conjunto de pares de U es finito. Los enteros positivos pares siguen la regla 2, 4, 6, …</p><p class="math">'+infinity.join(", ")+' …</p><p class="muted">La regla suma 2 a cada término y puede continuar indefinidamente.</p>'+button("more","Mostrar cuatro términos más")+'</section>'+
+    '<section class="panel"><h3>Conjunto de partes</h3><p>Marca todos los subconjuntos de {2, 4}. Piensa qué fichas se pueden elegir.</p><div class="chips">'+[...parts,[6],[2,6]].map((set,i)=>button("power:"+i,list(set),power.has(i))).join("")+'</div><p class="answer '+(power.size===4&&[0,1,2,3].every(i=>power.has(i))?'good':'')+'" aria-live="polite">'+(power.size===4&&[0,1,2,3].every(i=>power.has(i))?'Encontraste los cuatro, incluido el vacío y el conjunto entero.':power.has(4)||power.has(5)?'Revisa las opciones con 6. Esa ficha no pertenece al conjunto de partida.':'El vacío cuenta. Cada ficha original se puede incluir o dejar afuera.')+'</p></section></div>';
+}
+
+let relationOrder = false;
+function relationPage() {
+  const [a,b] = current;
+  const missing = [...a].filter(n=>!b.has(n));
+  const other = [...b].filter(n=>!a.has(n));
+  const equality = !missing.length && !other.length;
+  const displayB = [...b].sort((x,y)=>relationOrder?y-x:x-y);
+  return '<h2>1.5 · Relaciones entre conjuntos</h2><p>Compara las fichas de los dos conjuntos. Cambia su orden o quita una para ver qué pasa.</p><div class="layout">'+
+    '<section class="panel"><h3 class="a">Fichas de <var>A</var></h3>'+fichas(universe,a,"setA")+'<p class="math"><var>A</var> = '+list([...a])+'</p><h3 class="b">Fichas de <var>B</var></h3>'+fichas(universe,b,"setB")+
+    '<p class="math"><var>B</var> = '+(displayB.length?"{"+displayB.join(", ")+"}":"∅")+'</p>'+button("reorder","Invertir el orden de B",relationOrder)+'</section>'+
+    '<section class="diagram">'+diagram(current,universe,r=>r===3)+
+    '<p class="answer" aria-live="polite"><span class="math">'+(equality?"<var>A</var> = <var>B</var>":"<var>A</var> ≠ <var>B</var>")+'</span><br>'+ (equality?"Ambos conjuntos tienen las mismas fichas.":"Hay fichas exclusivas de uno de los conjuntos.")+
+    '</p><p><span class="math"><var>A</var> '+(missing.length?"⊈":"⊆")+' <var>B</var></span> · '+(missing.length?"Contraejemplo: "+missing[0]+" pertenece a A y queda fuera de B.":"Cada elemento de A pertenece a B.")+
+    '</p><p><span class="math"><var>B</var> '+(other.length?"⊈":"⊆")+' <var>A</var></span> · '+(other.length?"Contraejemplo: "+other[0]+" pertenece a B y queda fuera de A.":"Cada elemento de B pertenece a A.")+
+    '</p><p class="muted">El símbolo ∈ relaciona un elemento con un conjunto. El símbolo ⊆ compara conjuntos.</p></section></div>';
+}
+let opView = "operations";
+function operationsView() {
+  const [id,title,formula,hint] = operations[operation];
+  const expression = expressions[id];
+  const correct = r=>evaluate(expression,r);
+  const selected = r=>picked.has(r);
+  const members = valuesOf(correct,groups,activeU);
+  const wrong = [0,1,2,3].filter(r=>selected(r) && !correct(r));
+  const missing = [0,1,2,3].filter(r=>!selected(r) && correct(r));
+  const passed = !wrong.length && !missing.length;
+  const result = mode==="explore" ? '<p class="answer">'+hint+'<br><span class="math">'+math(formula)+' = '+list(members)+'</span></p>' :
+    checked ? '<p class="answer '+(passed?'good':'bad')+'">'+(passed?'Correcto. '+hint:'Revisa el sombreado. '+hint+
+      (missing.length?' Falta: '+missing.map(r=>regionName(r,2)).join(" · ")+".":"")+
+      (wrong.length?' Sobra: '+wrong.map(r=>regionName(r,2)).join(" · ")+".":""))+'<br><span class="math">'+math(formula)+' = '+list(members)+'</span></p>' : '<p class="answer">Marca las regiones del diagrama y comprueba.</p>';
+  return '<div class="layout"><section class="panel"><h3>Define los conjuntos</h3><p class="muted">Elige las fichas disponibles en U y luego las que pertenecen a A y B.</p>'+
+    '<label>Universo <var>U</var></label>'+fichas(universe,activeU,"universe")+
+    '<label class="a">Conjunto <var>A</var></label>'+fichas([...activeU].sort((a,b)=>a-b),groups[0],"groupA")+
+    '<label class="b">Conjunto <var>B</var></label>'+fichas([...activeU].sort((a,b)=>a-b),groups[1],"groupB")+
+    '<label for="operation">Operación</label><select id="operation">'+operations.map((op,i)=>'<option value="'+i+'"'+(i===operation?" selected":"")+'>'+op[1]+'</option>').join("")+'</select></section>'+
+    '<section class="diagram"><div class="controls">'+button("explore","Explorar",mode==="explore")+button("challenge","Resolver un reto",mode==="challenge")+'</div>'+
+    '<h3 class="math">'+math(formula)+'</h3>'+diagram(groups.slice(0,2),activeU,mode==="explore"?correct:selected,mode==="challenge",checked?correct:null)+
+    (mode==="challenge"?'<div class="chips" aria-label="Regiones del diagrama">'+[1,3,2,0].map(r=>button("region:"+r,regionName(r,2),selected(r))).join("")+'</div><div class="controls">'+button("check","Comprobar")+button("clear","Limpiar sombreado")+'</div>':'')+
+    '<div aria-live="polite">'+result+'</div></section></div>';
+}
+function lawView() {
+  const [family,title,left,right,summary] = laws[selectedLaw];
+  const count = JSON.stringify([left,right]).includes('"C"') ? 3 : 2;
+  const sets = lawGroups.slice(0,count);
+  const sequences = [stages(left),stages(right)];
+  const max = Math.max(...sequences.map(s=>s.length));
+  const complete = step>=max-1;
+  return '<section class="panel"><h3>Leyes visibles en Venn</h3><p>Elige una propiedad y sigue las operaciones de cada lado. Puedes cambiar las fichas para comprobar otro caso.</p>'+
+    '<label for="law">Propiedad</label><select id="law">'+laws.map(([name,label],i)=>'<option value="'+i+'"'+(i===selectedLaw?" selected":"")+'>'+name+' · '+label+'</option>').join("")+'</select><p class="math">'+math(title)+'</p>'+
+    '<div class="controls">'+button("prevStep","Paso anterior")+button("nextStep","Paso siguiente")+button("resetLaw","Reiniciar pasos")+'</div>'+
+    '<p aria-live="polite">Paso '+(step+1)+' de '+max+' · '+family+'</p><div class="compare">'+sequences.map((sequence,i)=>{
+      const stage = sequence[Math.min(step,sequence.length-1)];
+      const result = r=>evaluate(stage,r);
+      return '<div class="diagram"><h3>'+(i===0?'Lado izquierdo':'Lado derecho')+'</h3><p class="math">'+math(notation(stage))+'</p>'+diagram(sets,universe,result)+
+        '<p class="math">'+list(valuesOf(result,sets,universe))+'</p></div>';
+    }).join("")+'</div><p class="answer" aria-live="polite">'+(complete?summary:"Avanza para ver cómo cambia la región en cada lado.")+'</p>'+
+    '<details><summary>Cambiar fichas de los conjuntos de esta ley</summary>'+sets.map((set,i)=>'<h4><var>'+"ABC"[i]+'</var></h4>'+fichas(universe,set,"law"+i)).join("")+'</details></section>';
+}
+function operationsPage() {
+  return '<h2>1.6 · Operaciones con conjuntos</h2><div class="controls">'+button("operations","Operaciones de Venn",opView==="operations")+button("laws","Leyes de conjuntos",opView==="laws")+'</div>'+
+  (opView==="operations"?operationsView():lawView());
+}
+
+function render(action) {
+  const chaptersNav = document.getElementById("chapters");
+  chaptersNav.innerHTML = chapters.map((label,i)=>button("page:"+i,label,i===page)).join("");
+  document.getElementById("lesson").innerHTML = [notationPage,relationPage,operationsPage][page]()+ (page<2?'<div class="next">'+button("page:"+(page+1),"Continuar a "+chapters[page+1])+'</div>':"");
+  if (action) {
+    const same = [...document.querySelectorAll("[data-action]")].find(el=>el.dataset.action===action);
+    if (same) same.focus({preventScroll:true});
+  }
+}
+function toggle(set,x) {
+  if (set.has(x)) set.delete(x);
+  else set.add(x);
+}
+function dispatch(action) {
+  const [key,arg] = action.split(":");
+  const n = Number(arg);
+  switch (key) {
+    case "page": page=n; break;
+    case "notation": toggle(notationSet,n); break;
+    case "empty": notationSet.clear(); break;
+    case "rule": ruleVisible=!ruleVisible; break;
+    case "more": for(let i=0;i<4;i++) infinity.push(infinity.at(-1)+2); break;
+    case "power": toggle(power,n); break;
+    case "setA": toggle(current[0],n); break;
+    case "setB": toggle(current[1],n); break;
+    case "reorder": relationOrder=!relationOrder; break;
+    case "universe": toggle(activeU,n); if(!activeU.has(n)) groups.forEach(g=>g.delete(n)); checked=false; break;
+    case "groupA": toggle(groups[0],n); checked=false; break;
+    case "groupB": toggle(groups[1],n); checked=false; break;
+    case "operations": case "laws": opView=key; break;
+    case "explore": case "challenge": mode=key;checked=false;picked.clear();break;
+    case "region": toggle(picked,n);checked=false;break;
+    case "check": checked=true;break;
+    case "clear": picked.clear();checked=false;break;
+    case "prevStep": step=Math.max(0,step-1);break;
+    case "nextStep": step=Math.min(step+1,Math.max(...laws[selectedLaw].slice(2,4).map(x=>stages(x).length))-1);break;
+    case "resetLaw": step=0;break;
+    case "law0": case "law1": case "law2": toggle(lawGroups[Number(key.at(-1))],n);break;
+  }
+  render(action);
+  if (key.startsWith("law") && key!=="laws") {
+    document.querySelector("details").open=true;
+    const control = document.querySelector('[data-action="'+action+'"]');
+    if (control) control.focus({preventScroll:true});
+  }
+  if(key==="page") window.scrollTo(0,0);
+}
+if (typeof document !== "undefined") {
+  document.addEventListener("click",event=>{
+    const control=event.target.closest("[data-action]");
+    if(control) { dispatch(control.dataset.action); return; }
+    const svg=event.target.closest("svg[data-pick]");
+    if(!svg) return;
+    const point=new DOMPoint(event.clientX,event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+    if(point.x<6||point.x>494||point.y<6||point.y>254) return;
+    const region=geometry[2].circles.reduce((r,[x,y,radius],i)=>r | ((point.x-x)**2+(point.y-y)**2<=radius**2?1<<i:0),0);
+    dispatch("region:"+region);
+  });
+  document.addEventListener("change",event=>{
+    if(event.target.id==="operation") {
+      operation=Number(event.target.value);picked.clear();checked=false;
+    } else if(event.target.id==="law") {
+      selectedLaw=Number(event.target.value);step=0;
+    } else return;
+    const id=event.target.id;
+    render();
+    document.getElementById(id).focus();
+  });
+  render();
+}
+</script>
+</body>
+</html>
