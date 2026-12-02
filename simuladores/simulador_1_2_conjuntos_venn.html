@@ -9,28 +9,35 @@
 *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 "Segoe UI",system-ui,sans-serif} main,header,footer{max-width:1080px;margin:auto;padding:1rem} header{padding-top:2rem} h1,h2,h3,p{margin:0 0 .7rem} h1{font-size:clamp(2rem,6vw,3.4rem)} .eyebrow,.muted{color:var(--muted)} var,.math{font-family:Cambria,"Times New Roman",serif} .math{font-size:1.35rem} .math var{font-size:inherit} nav,.controls,.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0} button,select,input{font:inherit;color:inherit;background:#17283e;border:1px solid #526c8b;border-radius:.55rem;padding:.45rem .7rem} button,select{cursor:pointer;max-width:100%} button:hover{background:#263f5c} button[aria-pressed=true]{background:#174860;border-color:var(--a);box-shadow:inset 0 -3px var(--a)} :focus-visible{outline:3px solid var(--b);outline-offset:3px} a{color:var(--a)} .panel,.diagram{background:var(--panel);border:1px solid #304963;border-radius:1rem;padding:1rem} .layout,.compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start} .layout{grid-template-columns:minmax(0,2fr) minmax(0,3fr)} label{display:block;margin:.45rem 0} label input{max-width:100%} svg{display:block;width:100%;height:auto;background:#0a1322;border-radius:.6rem} svg[data-pick]{cursor:crosshair;touch-action:manipulation} .answer{min-height:3rem;padding:.65rem;background:#0a1322;border-radius:.5rem} .good{color:var(--ok)} .bad{color:var(--error)} .a{color:var(--a)} .b{color:var(--b)} .c{color:var(--c)} .next{margin-top:1.2rem} footer{color:var(--muted);font-size:.9rem}
 @media(max-width:740px){.layout,.compare{grid-template-columns:1fr} main,header,footer{padding-inline:.75rem}}
 [hidden]{display:none!important}
-:root{--surface:#0a1322;--border:#304963;--button:#17283e;--line:#526c8b;--hover:#263f5c;--selected:#174860;--diagram:#0a1322}
-html[data-theme="light"]{color-scheme:light;--bg:#f2f7ff;--panel:#ffffff;--ink:#142941;--muted:#425b76;--a:#00648c;--b:#805000;--c:#5e39a3;--ok:#076047;--error:#9b2340;--surface:#edf4fc;--border:#b2c6dc;--button:#e7effa;--line:#8299b3;--hover:#d4e6f8;--selected:#d0edff;--diagram:#edf4fc}
+:root{--region-ok:#14634c;--region-error:#82324a;--region-missing:#70531e;--surface:#0a1322;--border:#304963;--button:#17283e;--line:#526c8b;--hover:#263f5c;--selected:#174860;--diagram:#0a1322}
+html[data-theme="light"]{--region-ok:#a5e4ce;--region-error:#fac2d2;--region-missing:#ffe1a0;color-scheme:light;--bg:#f2f7ff;--panel:#ffffff;--ink:#142941;--muted:#425b76;--a:#00648c;--b:#805000;--c:#5e39a3;--ok:#076047;--error:#9b2340;--surface:#edf4fc;--border:#b2c6dc;--button:#e7effa;--line:#8299b3;--hover:#d4e6f8;--selected:#d0edff;--diagram:#edf4fc}
 body{background:radial-gradient(ellipse at top,var(--surface),var(--bg) 60%);min-height:100vh}
 header{padding-top:1.5rem}.masthead{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start}.masthead h1{font-size:clamp(1.65rem,4vw,2.8rem);line-height:1.1}.chapter-badge{text-align:right;color:var(--muted);font-size:.88rem}.chapter-badge strong{color:var(--ink)} .theme{margin-top:.5rem}
 .primary-nav{margin-block:1rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.primary-nav button{text-align:left;padding:.75rem}
 .panel,.diagram{border-color:var(--border)}button,select,input{background:var(--button);border-color:var(--line)} button:hover{background:var(--hover)}button[aria-pressed=true]{background:var(--selected);border-color:var(--a)}.answer{background:var(--surface)}.diagram svg{background:var(--diagram)}
-.lesson-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.7rem}.track{display:flex;gap:.4rem;flex-wrap:wrap;margin:.5rem 0 1.1rem}.track button{border-radius:999px}.guide{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:1rem;margin-bottom:1rem}.guide .panel{position:relative}.guide h3{font-size:1.4rem}.signal{font-size:.84rem;font-weight:750;color:var(--a);letter-spacing:.04em}.callout{border-inline-start:4px solid var(--a);padding:.45rem .75rem;background:var(--surface);border-radius:.4rem;margin:.65rem 0}.flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem;min-height:7rem;margin:.65rem 0}.flow .tile{display:inline-grid;place-items:center;min-width:3rem;min-height:3rem;padding:.45rem;background:var(--surface);border:2px solid var(--border);border-radius:.65rem;font-size:1.15rem}.flow .focus-tile{border-color:var(--a);box-shadow:0 0 0 3px var(--selected);color:var(--a)}.flow .arrow{color:var(--a);font-size:2rem;font-weight:bold}.flow .ring{border-radius:50%;border-color:var(--b)}.guide-feedback{min-height:3.2rem}.diagram-note{display:flex;gap:.4rem;align-items:center;margin-top:.55rem}.lost{color:var(--error)}.author{font-size:.72rem;text-align:right;color:var(--muted);border-top:1px solid var(--border);padding-top:.75rem}.good,.bad{font-weight:650}.next button{font-weight:650}.motion{animation:appear .28s ease-out} @keyframes appear{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.lesson-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.7rem}.track{display:flex;gap:.4rem;flex-wrap:wrap;margin:.5rem 0 1.1rem}.track button{border-radius:999px}.guide{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:1rem;margin-bottom:1rem;align-items:start}.guide .panel{position:relative}.guide h3{font-size:1.4rem}.signal{font-size:.84rem;font-weight:750;color:var(--a);letter-spacing:.04em}.callout{border-inline-start:4px solid var(--a);padding:.45rem .75rem;background:var(--surface);border-radius:.4rem;margin:.65rem 0}.flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem;min-height:7rem;margin:.65rem 0}.flow .tile{display:inline-grid;place-items:center;min-width:3rem;min-height:3rem;padding:.45rem;background:var(--surface);border:2px solid var(--border);border-radius:.65rem;font-size:1.15rem}.flow .focus-tile{border-color:var(--a);box-shadow:0 0 0 3px var(--selected);color:var(--a)}.flow .arrow{color:var(--a);font-size:2rem;font-weight:bold}.flow .ring{border-radius:50%;border-color:var(--b)}.guide-feedback{min-height:3.2rem}.diagram-note{display:flex;gap:.4rem;align-items:center;margin-top:.55rem}.lost{color:var(--error)}.author{font-size:.72rem;text-align:right;color:var(--muted);border-top:1px solid var(--border);padding-top:.75rem}.good,.bad{font-weight:650}.next button{font-weight:650}.motion{animation:appear .28s ease-out} @keyframes appear{from{transform:translateY(4px)}to{transform:translateY(0)}}
 @media(max-width:740px){.guide,.primary-nav{grid-template-columns:1fr}.masthead{flex-wrap:wrap}.chapter-badge{text-align:left}.lesson-head{align-items:flex-start;flex-direction:column}.flow .tile{min-width:2rem}}
 @media(prefers-reduced-motion:reduce){.motion{animation:none}}
 .lesson-art{margin:.75rem 0}.lesson-art svg{max-height:14rem}.guide-feedback{border:1px solid var(--border)}.good{border-inline-start:3px solid var(--ok);padding-inline-start:.65rem}.bad{border-inline-start:3px solid var(--error);padding-inline-start:.65rem}.region-key{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.45rem;margin:.75rem 0}.region-key button{text-align:left}.region-key small{display:block;color:var(--muted)}.choice-result{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}.choice-result .arrow{font-weight:bold;color:var(--a);font-size:1.4rem}.kit .chips button{min-width:2.45rem}.kit fieldset{border:1px solid var(--border);border-radius:.65rem;margin:.7rem 0;padding:.55rem}.kit legend{font-weight:650}.nav-next{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem}.step-current{color:var(--a);font-weight:700} select{width:min(100%, 30rem)} .set-outline{stroke-dasharray:1;animation:draw-circle .48s ease-out both}@keyframes draw-circle{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.set-outline{animation:none}}
+.scene-outline{stroke-dasharray:1;animation:draw-circle .4s ease-out both}.set-outline{animation-delay:calc(.32s + var(--index)*.28s)}.venn-reveal{animation:reveal .32s ease-out both;animation-delay:var(--reveal,.75s)}.venn-tokens{animation:tokens-in .36s ease-out both;animation-delay:var(--reveal,.75s)}@keyframes reveal{from{opacity:0}to{opacity:1}}@keyframes tokens-in{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+.proof{margin-top:.75rem}.proof svg{background:var(--diagram)}.route{margin:.75rem 0}.action-check{border-color:var(--ok);color:var(--ok);font-weight:700}.action-reset{border-color:var(--error);color:var(--error)}.action-next{border-color:var(--a);color:var(--a);font-weight:700}.minor-actions{margin-top:.75rem;border-top:1px solid var(--border);padding-top:.55rem}.mode-box,.preset-box{padding:.65rem .85rem;border:1px solid var(--border);border-radius:.65rem;margin:.65rem 0}.mode-box{background:var(--surface)}.preset-box{border-left:4px solid var(--b)}.formula-trail{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.formula-trail strong{border:1px solid var(--a);padding:.15rem .45rem;border-radius:.35rem;animation:tokens-in .35s}.law-selects{display:grid;grid-template-columns:1fr 2fr;gap:.75rem}.law-selects select{width:100%}
+@media(max-width:520px){.law-selects{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.scene-outline,.set-outline,.venn-reveal,.venn-tokens,.formula-trail strong{animation:none}}
+@page{size:A4;margin:13mm}
+@media print{html,html[data-theme="light"]{color-scheme:light;--bg:#fff;--panel:#fff;--ink:#162b42;--muted:#405470;--a:#00648c;--b:#805000;--ok:#075d43;--error:#9b2340;--diagram:#edf4fc;--region-ok:#a5e4ce;--region-error:#fac2d2;--region-missing:#ffe1a0;--c:#5e39a3;--border:#8597ad;--surface:#f2f6fc}body,header,main,footer{background:#fff!important}header,main,footer{padding:0;max-width:none}header{margin-bottom:1em}nav,button,.nav-next{display:none!important}.panel,.diagram,.guide>section,.author{break-inside:avoid}.layout,.guide,.compare{gap:.5rem}.scene-outline,.set-outline,.venn-reveal,.venn-tokens,.motion{animation:none}.author{font-size:8pt;margin-top:1em;text-align:right;white-space:normal}svg,.callout,.answer{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.proof-lanes{display:grid;gap:.6rem;margin:.65rem 0}.proof-lane{padding:.65rem;border:1px solid var(--line);border-radius:.65rem;background:var(--surface)}.proof-lane strong{display:block;margin-bottom:.4rem}.proof-items{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}.proof-items span{display:inline-block;padding:.25rem .5rem;border:1px solid var(--line);border-radius:.4rem}.proof-items .empty-slot{border-style:dashed;min-width:5rem;text-align:center}.proof-items .proof-arrow{border:0;color:var(--a);font-weight:700}.subset-tree{width:100%;max-height:11rem}.subset-tree .missing{stroke-dasharray:4 3}.subset-tree text{font-family:inherit}.subset-key{display:flex;flex-wrap:wrap;gap:.45rem;margin:.55rem 0}.subset-key span{padding:.2rem .45rem;border:1px solid var(--line);border-radius:.35rem}
 </style>
 </head>
 <body>
 <header>
 <div class="masthead">
 <div><p class="eyebrow">Simulador 1.2</p><h1>Diagramas de Venn interactivos</h1></div>
-<div class="chapter-badge"><strong>Capítulo 1 · Lógica matemática y conjuntos</strong><br>ESPE · v1.1<br><button type="button" class="theme" data-action="theme" id="theme">Modo claro</button></div>
+<div class="chapter-badge"><strong>Capítulo 1 • Enfoque: Puente a la universidad • ESPE (v2.0)</strong><br><button type="button" class="theme" data-action="theme" id="theme">Modo claro</button> <button type="button" data-action="print">Imprimir / PDF</button></div>
 </div>
 <nav id="chapters" class="primary-nav" aria-label="Temas del simulador"></nav>
 </header>
 <main id="lesson"></main>
-<footer class="author">© Desarrollado por: Uriel Andrade &amp; Leidy Saraguro · Ing. en Software ESPE · Proyecto CE-GP-0037-2025</footer>
+<footer class="author">@ Desarrollado por: Uriel Andrade &amp; Leidy Saraguro • Ing. en Software ESPE • Proyecto CE-GP-0037-2025</footer>
 <script>
 "use strict";
 
@@ -76,7 +83,9 @@ const laws = [
   ["Diferencia","A ∖ B = A ∩ Bᶜ",expressions.difference,and("A",not("B")),"Se conserva la parte de A que queda fuera de B."],
   ["Diferencia","¿Qué cambia al invertir A ∖ B?",expressions.difference,expressions.reverse,"A ∖ B mira la zona exclusiva de A; B ∖ A mira la de B. Si A y B son iguales, ambos resultados son vacíos."],
   ["Complemento","∅ᶜ = U",not("∅"),"U","Todo el universo queda fuera del vacío."],
-  ["Complemento","Uᶜ = ∅",not("U"),"∅","Dentro de U no hay ninguna región exterior a U."]
+  ["Complemento","Uᶜ = ∅",not("U"),"∅","Dentro de U no hay ninguna región exterior a U."],
+  ["Conmutativa","A ∪ B = B ∪ A",or("A","B"),or("B","A"),"El orden cambia, pero ambos lados reúnen los elementos de A y B."],
+  ["Conmutativa","A ∩ B = B ∩ A",and("A","B"),and("B","A"),"El orden cambia, pero la región común conserva los mismos elementos."]
 ];
 
 function evaluate(expr, membership) {
@@ -97,7 +106,7 @@ function stages(expr) {
 function notation(expr) {
   if (typeof expr === "string") return expr;
   const [op,a,b] = expr;
-  if (op === "not") return notation(a) + "ᶜ";
+  if (op === "not") return (Array.isArray(a) && a[0]==="not" ? "(" + notation(a) + ")" : notation(a)) + "ᶜ";
   return "(" + notation(a) + ({and:" ∩ ",or:" ∪ ",diff:" ∖ "}[op]) + notation(b) + ")";
 }
 const math = value => String(value).replace(/[ABCUx]/g, c => "<var>"+c+"</var>");
@@ -121,8 +130,11 @@ let checked = false;
 let checkNotice = "";
 let selectedLaw = 0;
 let step = 0;
+let lawTimer = null;
 const lawGroups = initial.map(values=>new Set(values));
 const power = new Set();
+const powerBase = new Set([2,4]);
+let powerNotice = '';
 const practice = new Set();
 const infinity = [2,4,6,8];
 let ruleVisible = false;
@@ -136,7 +148,7 @@ const units = [
     { title:"Elementos y pertenencia", question:"Con U = {1, 2, 3, 4} y A = {2, 4}, ¿cuál afirmación es correcta?", visual:["U contiene 1, 2, 3 y 4","2","∈ A"], options:["2 ∈ A","3 ∈ A","{2} ∈ A"], correct:0, why:["Bien visto. La ficha 2 está dentro de A, por eso usamos ∈.","La ficha 3 está en el universo y quedó fuera del círculo A. Busca una ficha dentro de A.","Las llaves convierten 2 en un conjunto. Busca la ficha sola dentro de A."], intro:"El rectángulo U contiene todo lo que podemos elegir. El círculo A encierra las fichas que pertenecen al conjunto." },
     { title:"De la lista a la regla", question:"En U = {1, 2, 3, 4}, ¿qué regla produce A = {2, 4}?", visual:["{2, 4}","⇄","x es par"], options:["x es impar","x es par","x es mayor que 2"], correct:1, why:["Si eliges los impares obtienes {1, 3}. Revisa qué tienen en común 2 y 4.","¡Exacto! Al evaluar la regla sobre U aparecen 2 y 4. La lista y la regla describen el mismo A.","Esa regla incluiría 3 y dejaría fuera 2. Prueba la condición con cada ficha."], intro:"Por extensión escribes cada elemento. Por comprensión escribes una regla y el universo en el que la aplicas." },
     { title:"Finito, infinito y vacío", question:"¿Cuántas fichas hay en el conjunto vacío?", visual:["{2, 4}","∅","2, 4, 6, …"], options:["Una, la ficha 0","Ninguna","Infinitas"], correct:1, why:["El 0 sería un elemento si estuviera escrito como {0}. El símbolo ∅ indica que no hay fichas.","Así es. El vacío tiene cero elementos; también es un conjunto finito.","La lista que puede continuar es infinita. Mira el conjunto ∅: no contiene ninguna ficha."], intro:"Un conjunto finito puede contarse por completo. El infinito sigue una regla sin agotarse. El vacío tiene cero elementos." },
-    { title:"Conjunto de partes", question:"¿Cuántos subconjuntos se pueden formar con {2, 4}?", visual:["{2, 4}","→","∅ · {2} · {4} · {2, 4}"], options:["Dos","Tres","Cuatro"], correct:2, why:["Ya encontraste las dos opciones de una ficha. Agrega la elección de ninguna y de ambas.","Te falta una posibilidad. Revisa que el vacío y el conjunto entero también sean subconjuntos.","¡Logrado! Dos decisiones, incluir o dejar fuera cada ficha, dan cuatro subconjuntos."], intro:"Un subconjunto se forma eligiendo cero, algunas o todas las fichas de un conjunto. El conjunto de partes reúne todas esas elecciones." }
+    { title:"Conjunto de partes", question:"¿Cuántos subconjuntos se pueden formar con {2, 4}?", visual:["{2, 4}","→","¿Qué fichas eliges?"], options:["Dos","Tres","Cuatro"], correct:2, why:["Ya encontraste las dos opciones de una ficha. Agrega la elección de ninguna y de ambas.","Te falta una posibilidad. Revisa que el vacío y el conjunto entero también sean subconjuntos.","¡Logrado! Dos decisiones, incluir o dejar fuera cada ficha, dan cuatro subconjuntos."], intro:"Un subconjunto se forma eligiendo cero, algunas o todas las fichas de un conjunto. El conjunto de partes reúne todas esas elecciones." }
   ],
   [
     { title:"Igualdad", question:"¿Es {2, 4, 6} igual a {6, 2, 4}?", visual:["{2, 4, 6}","⇄","{6, 2, 4}"], options:["Sí, las fichas coinciden","No, el orden cambió","No, sus nombres son distintos"], correct:0, why:["¡Exacto! Podemos emparejar cada ficha en ambos sentidos. El orden no cambia el conjunto.","Prueba emparejar 2 con 2, 4 con 4 y 6 con 6. Todas las fichas siguen ahí.","Los nombres identifican los conjuntos. Compara los elementos para decidir si son iguales."], intro:"Dos conjuntos son iguales cuando tienen exactamente los mismos elementos. Reordenarlos no cambia qué fichas hay." },
@@ -152,7 +164,8 @@ const chapters = ["1.4 · Notación y determinación","1.5 · Igualdad e inclusi
 
 function button(action, label, pressed) {
   const state = pressed === undefined ? "" : ' aria-pressed="'+pressed+'"';
-  return '<button type="button" data-action="'+action+'"'+state+'>'+label+'</button>';
+  const kind = /^(check|answer:)/.test(action) ? "action-check" : /^(empty|clear|resetLaw)$/.test(action) ? "action-reset" : /^(nextStep|playLaw)$/.test(action) ? "action-next" : "";
+  return '<button type="button" class="'+kind+'" data-action="'+action+'"'+state+'>'+label+'</button>';
 }
 function fichas(values, selected, action) {
   return '<div class="chips">'+values.map(x=>button(action+":"+x,x,selected.has(x))).join("")+'</div>';
@@ -169,6 +182,7 @@ function regionName(mask,count) {
 }
 
 const geometry = {
+  0:{circles:[],labels:[],points:[[250,135]]},
   1:{circles:[[250,128,91]],labels:[[250,68]],points:[[72,198],[250,137]]},
   2:{circles:[[191,126,95],[309,126,95]],labels:[[134,68],[365,68]],points:[[44,204],[145,145],[355,145],[250,128]]},
   3:{circles:[[192,101,82],[308,101,82],[250,165,82]],labels:[[130,59],[367,59],[250,232]],points:[[43,205],[145,91],[355,91],[250,65],[250,211],[197,150],[303,150],[250,124]]}
@@ -183,45 +197,101 @@ function diagram(sets, scope, select, interactive = false, correct = null, pins 
     '<mask id="'+id+'outside'+i+'" maskUnits="userSpaceOnUse" x="0" y="0" width="500" height="260"><rect width="500" height="260" fill="white"/><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="black"/></mask>'
   ).join("");
   const layers = atoms.filter(mask=>select(mask) || (correct && correct(mask))).map(mask=>{
-    const palette = theme==="light"?["#a5e4ce","#fac2d2","#ffe1a0"]:["#14634c","#82324a","#70531e"];
+    const palette = ["var(--region-ok)","var(--region-error)","var(--region-missing)"];
     const fill = !correct || (select(mask) && correct(mask)) ? palette[0] : select(mask) ? palette[1] : palette[2];
     return circles.reduce((body,_,i)=>{
       const inside = Boolean(mask & (1<<i));
       return '<g '+(inside ? "clip-path" : "mask")+'="url(#'+id+(inside?"inside":"outside")+i+')">'+body+'</g>';
     },'<rect x="6" y="6" width="488" height="248" fill="'+fill+'"/>');
   }).join("");
-  const colors = theme==="light" ? ["#00648c","#805000","#6946a6"] : ["#38bdf8","#fbbf24","#a78bfa"];
-  const outlines = circles.map(([x,y,r],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" class="set-outline" pathLength="1" fill="none" stroke="'+colors[i]+'" stroke-width="3"/>'+
+  const colors = ["var(--a)","var(--b)","var(--c)"];
+  const outlines = circles.map(([x,y,r],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" class="set-outline" style="--index:'+i+'" pathLength="1" fill="none" stroke="'+colors[i]+'" stroke-width="3"/>'+
     '<text x="'+labels[i][0]+'" y="'+labels[i][1]+'" fill="'+colors[i]+'" font-style="italic" font-size="22">'+ "ABC"[i]+'</text>').join("");
   const tokens = points.map(([x,y],mask)=>{
     const values = [...scope].sort((a,b)=>a-b).filter(n=>signature(n,sets)===mask);
     const lines = values.length ? Array.from({length:Math.ceil(values.length/3)},(_,i)=>values.slice(i*3,i*3+3).join(" · ")) : ["·"];
-    const accent=interactive && correct ? select(mask)&&correct(mask) ? "✓" : select(mask) ? "×" : correct(mask) ? "+" : "" : select(mask) ? "•" : "";
+    const accent=correct ? select(mask)&&correct(mask) ? "✓" : select(mask) ? "×" : correct(mask) ? "+" : "" : select(mask) ? "•" : "";
     const pin = pins.includes(mask) || (interactive && (select(mask) || (correct && correct(mask))));
-    const marker = pin ? '<circle cx="'+x+'" cy="'+(y-24)+'" r="10" fill="var(--panel)" stroke="var(--a)" stroke-width="2"/><text x="'+x+'" y="'+(y-20)+'" text-anchor="middle" fill="var(--ink)" font-size="12">'+(accent||"↓")+'</text>' : "";
+    const status = correct && select(mask)!==correct(mask) ? (select(mask)?"var(--error)":"var(--b)") : "var(--ok)";
+    const marker = pin ? '<path d="M'+(x-20)+' '+(y-31)+' Q'+(x-9)+' '+(y-28)+' '+(x-5)+' '+(y-10)+' m-6 -5 l6 5 3 -7" fill="none" stroke="'+status+'" stroke-width="2"/><ellipse cx="'+x+'" cy="'+(y-4)+'" rx="'+(values.length>3?33:24)+'" ry="'+(values.length>3?20:11)+'" fill="none" stroke="'+status+'" stroke-width="2"/>'+(accent?'<text x="'+(x+26)+'" y="'+(y-13)+'" fill="'+status+'" font-size="15">'+accent+'</text>':"") : "";
     return marker+lines.map((line,i)=>'<text x="'+x+'" y="'+(y+15*(i-(lines.length-1)/2))+'" text-anchor="middle" fill="var(--ink)" font-size="15">'+line+'</text>').join("");
   }).join("");
-  return '<svg viewBox="0 0 500 260" role="img" aria-label="Diagrama de Venn. Las regiones se pueden identificar en los controles o en las listas de resultados."'+(interactive?' data-pick="true"':'')+'><defs>'+clips+'</defs><rect x="6" y="6" width="488" height="248" rx="8" fill="var(--diagram)" stroke="#7191b2"/>'+layers+outlines+tokens+'<text x="22" y="32" font-style="italic" fill="var(--ink)">U</text></svg>';
+  return '<svg viewBox="0 0 500 260" role="img" aria-label="Diagrama de Venn. Las regiones tienen etiquetas y fichas." style="--reveal:'+(0.42+0.28*count)+'s"'+(interactive?' data-pick="true"':'')+'><defs>'+clips+'</defs><rect x="6" y="6" width="488" height="248" rx="8" fill="var(--diagram)"/><g class="venn-reveal">'+layers+'</g><rect class="scene-outline" pathLength="1" x="6" y="6" width="488" height="248" rx="8" fill="none" stroke="var(--line)"/><text x="22" y="32" font-style="italic" fill="var(--ink)">U</text>'+outlines+'<g class="venn-tokens">'+tokens+'</g></svg>';
+
+}
+
+function subsets(base) {
+  return [...base].sort((a,b)=>a-b).reduce((result, value)=>[
+    ...result,...result.map(part=>[...part,value])
+  ],[[]]);
+}
+
+function subsetTree(base, omitted=[]) {
+  const parts=subsets(base);
+  const available=500/parts.length;
+  const w=Math.min(97,available-5);
+  return '<svg class="subset-tree" viewBox="0 0 500 160" role="img" aria-label="Ramas: '+parts.map((part,i)=>list(part)+(omitted.includes(i)?" falta":"")).join(", ")+'">'+
+    '<rect x="200" y="12" width="100" height="32" rx="8" fill="var(--selected)" stroke="var(--a)"/>'+
+    '<text x="250" y="33" fill="var(--ink)" text-anchor="middle">'+list(base)+'</text>'+
+    parts.map((part,i)=>{
+      const x=(i+.5)*available;
+      const missing=omitted.includes(i);
+      const color=missing?"var(--error)":"var(--a)";
+      return '<path '+(missing?'class="missing" ':'')+'d="M250 47 Q250 65 '+x+' 103" fill="none" stroke="'+color+'" stroke-width="2"/>'+
+        '<rect x="'+(x-w/2)+'" y="108" width="'+w+'" height="30" rx="5" fill="var(--panel)" stroke="'+color+'"/>'+
+        '<text x="'+x+'" y="127" fill="var(--ink)" font-size="'+(parts.length>4?11:15)+'" text-anchor="middle">'+list(part)+'</text>'+
+        (missing?'<text x="'+x+'" y="152" fill="'+color+'" font-size="12" text-anchor="middle">↑ Falta</text>':"");
+    }).join("")+'</svg>';
+}
+
+function proofLane(title, tokens, note, status="") {
+  return '<div class="proof-lane '+status+'"><strong>'+title+'</strong><div class="proof-items">'+
+    tokens.map(token=>'<span'+(token==="→"?' class="proof-arrow"':token==="Sin fichas"?' class="empty-slot"':"")+'>'+token+'</span>').join("")+
+    '</div><p>'+note+'</p></div>';
 }
 
 function teachingArt(pageNumber, index) {
-  if(pageNumber===0 && index===3) {
-    const leaves=["∅","{2}","{4}","{2, 4}"];
-    return '<svg viewBox="0 0 500 180" role="img" aria-label="Árbol de elecciones: ninguna ficha, solo 2, solo 4 o ambas">'+
-      '<rect x="200" y="14" width="100" height="34" rx="8" fill="var(--selected)" stroke="var(--a)" stroke-width="2"/>'+
-      '<text x="250" y="37" fill="var(--ink)" text-anchor="middle">{2, 4}</text>'+
-      leaves.map((label,i)=>{
-        const x=67+122*i;
-        return '<path d="M250 52 Q250 83 '+x+' 104" fill="none" stroke="var(--a)" stroke-width="2"/>'+
-          '<path d="M'+(x-5)+' 97 L'+x+' 104 L'+(x+5)+' 97" fill="none" stroke="var(--a)" stroke-width="2"/>'+
-          '<rect x="'+(x-43)+'" y="109" width="86" height="38" rx="8" fill="var(--panel)" stroke="var(--line)"/>'+
-          '<text x="'+x+'" y="134" text-anchor="middle" fill="var(--ink)">'+label+'</text>';
-      }).join("")+'</svg>';
-  }
   if(pageNumber===0 && index===0) return diagram([new Set([2,4])],[1,2,3,4],r=>r===1,false,null,[1]);
   if(pageNumber===1 && index===1) return diagram([new Set([2,4]),new Set([4,6])],[2,4,6],r=>r===1,false,null,[1]);
   if(pageNumber===2 && index===0) return diagram(initial.slice(0,2).map(values=>new Set(values)),universe,r=>r===3,false,null,[3]);
   return "";
+}
+
+// Each question owns its example. Practice controls never modify these sets.
+function answerProof(pageNumber, index, answer) {
+  const one = (selected, expected, scope=[1,2,3,4])=>diagram([new Set(expected)],scope,r=>selected.includes(r),false,r=>r===1,[...selected,1]);
+  const two = (a,b,scope,selected,expected)=>diagram([new Set(a),new Set(b)],scope,r=>selected.includes(r),false,r=>expected.includes(r),[...selected,...expected]);
+  const comparison = (lanes)=>'<div class="flow" aria-label="Comparación de fichas">'+lanes.map(([label,good],i)=>
+    (i?'<span class="arrow" aria-hidden="true">→</span>':"")+'<span class="tile '+(good?"good":"bad")+'">'+label+'</span>').join("")+'</div>';
+  if(pageNumber===0){
+    if(index===0) return one(answer===1?[0]:answer===2?[]:[1],[2,4])+(answer===2?comparison([["{2} · conjunto",false],["2 · ficha",true]]):"");
+    if(index===1){
+      const observed=[[1,3],[2,4],[3,4]][answer];
+      return two(observed,[2,4],[1,2,3,4],answer===1?[3]:answer===0?[1]:[1,3],answer===1?[3]:answer===0?[2]:[2,3])+comparison([["A · tu regla: "+list(observed),answer===1],["B · objetivo: {2, 4}",true]]);
+    }
+    if(index===2){
+      const empty=proofLane("∅ · conjunto vacío",["Sin fichas","→","0 elementos"],"El 0 es el resultado de contar las fichas.","good");
+      if(answer===0) return proofLane("{0} · conjunto de una ficha",["Ficha con valor 0","→","1 elemento"],"El número 0 está dentro de las llaves y sí cuenta como ficha.","bad")+empty;
+      if(answer===2) return proofLane("Sucesión abierta de pares",["2","4","6","→","+2, una y otra vez"],"Siempre hay un siguiente par.","bad")+empty;
+      return empty;
+    }
+    const omitted=[[0,3],[3],[]][answer];
+    return subsetTree([2,4],omitted)+(omitted.length?
+      '<p>'+ (answer===0?'Si eliges solo una ficha cada vez, faltan ∅ y {2, 4}.':'Si ya contaste la elección de ninguna ficha, todavía falta elegir ambas: {2, 4}.')+'</p>':
+      '<p class="good">✓ Cuatro ramas: ninguna ficha, solo 2, solo 4 o ambas.</p>');
+
+  }
+  if(pageNumber===1){
+    if(index===0) return two([2,4,6],[6,2,4],[2,4,6],answer===0?[3]:[],[3])+comparison([["2 ↔ 2",true],["4 ↔ 4",true],["6 ↔ 6",true]]);
+    if(index===1) return two([2,4],[4,6],[2,4,6],[[3],[2],[1]][answer],[1]);
+    if(answer===0) return proofLane("∅ ∈ A · prueba de pertenencia",["Busca la ficha ∅","→","A contiene 2 y 4"],"A = {2, 4} contiene dos números. No hay una ficha cuyo valor sea el conjunto vacío.","bad")+
+      proofLane("Ejemplo distinto",["B = {∅, 2}","→","∅ ∈ B"],"Aquí ∅ sí aparece escrito como un elemento de B.","good");
+    if(answer===2) return proofLane("∅ = A · prueba de igualdad",["∅: sin fichas","↔","A: 2 y 4"],"Las fichas 2 y 4 quedan sin pareja. La igualdad se cumple cuando A también está vacío.","bad");
+    return proofLane("∅ ⊆ A · prueba de inclusión",["∅: sin fichas","→","A: cualquier conjunto"],"No hay una ficha del vacío que pueda quedar fuera de A. La inclusión se cumple incluso cuando A también es vacío.","good");
+
+  }
+  const pickedRegions=index===0?[[3],[1],[0]][answer]:[[1,2,3],[1],[0,2]][answer];
+  return two(initial[0],initial[1],universe,pickedRegions,index===0?[3]:[1]);
 }
 
 function guided(pageNumber) {
@@ -233,12 +303,18 @@ function guided(pageNumber) {
   const answer=answers.get(key);
   const done=answer===item.correct;
   const artwork=teachingArt(pageNumber,index);
-  return '<div class="guide motion"><section class="panel"><p class="signal">Aprende · '+(index+1)+' de '+topics.length+'</p><h3>'+item.title+'</h3><p>'+item.intro+'</p>'+
+  const savedSerial=renderSerial;
+  renderSerial=100;
+  const proof=answer===undefined?"":answerProof(pageNumber,index,answer);
+  renderSerial=savedSerial;
+  return '<div class="guide motion"><section class="panel"><p class="signal">1. Aprende · '+(index+1)+' de '+topics.length+'</p><h3>'+item.title+'</h3><p>'+item.intro+'</p>'+
     '<div class="flow" aria-label="Ejemplo visual">'+item.visual.map((tile,i)=>'<span class="'+(tile==="→"||tile==="⇄"||tile==="∩"||tile==="∖"?'arrow':'tile '+(i===1?'ring':'focus-tile'))+'">'+tile+'</span>').join("")+'</div>'+
     (artwork?'<div class="lesson-art">'+artwork+'</div>':"")+
-    '<p class="callout">'+(["↓ Manipula las fichas y mira dónde quedan.","↓ Cambia las fichas y compara ambas direcciones.","→ Aplícalo en el laboratorio de Venn."][pageNumber])+'</p></section>'+
-    '<section class="panel"><p class="signal">Piensa y comprueba</p><h3>'+item.question+'</h3><div class="chips">'+item.options.map((option,i)=>button("answer:"+i,option,answer===i)).join("")+'</div>'+
-    '<p class="answer guide-feedback '+(answer===undefined?'':done?'good':'bad')+'" aria-live="polite">'+(answer===undefined?'Elige una opción para ver la explicación.':item.why[answer])+'</p></section></div>';
+    '</section>'+
+    '<section class="panel"><p class="signal">2. Piensa y comprueba</p><h3>'+item.question+'</h3><div class="chips">'+item.options.map((option,i)=>button("answer:"+i,option,answer===i)).join("")+'</div>'+
+    '<p class="answer guide-feedback '+(answer===undefined?'':done?'good':'bad')+'" aria-live="polite">'+(answer===undefined?'Elige una opción para ver la explicación.':item.why[answer])+'</p>'+
+    (answer===undefined?"":'<div class="proof"><p class="signal">Tu respuesta, ficha por ficha</p>'+proof+(pageNumber===2 || pageNumber===1&&index<2 || pageNumber===0&&index<2?'<p class="muted">✓ Coincide · × sobra · + falta</p>':"")+'</div>')+
+    (pageNumber===2?'<div class="route"><p>3. En el laboratorio podrás elegir la operación, sombrear tú mismo y comprobar la región.</p>'+button("topic:2","Abrir laboratorio de Venn →")+'</div>':"")+'</section></div>';
 }
 
 function lessonTrack(pageNumber) {
@@ -250,15 +326,25 @@ function lessonTrack(pageNumber) {
 function notationPage() {
   const selected = [...notationSet];
   const matches = selected.length===4 && selected.every(n=>n%2===0);
-  const parts = [[],[2],[4],[2,4]];
+  const base = [...powerBase];
+  const parts = subsets(base);
+  const decoy = universe.find(value=>!powerBase.has(value));
+  const choices = [...parts,[decoy]];
+  const allParts = power.size===parts.length && !power.has(parts.length);
   return '<h2>1.4 · Notación y determinación de conjuntos</h2>'+lessonTrack(0)+guided(0)+'<div class="layout"'+(lessonTabs[0]>1?' hidden':'')+'>'+
-    '<section class="panel"><h3>Forma A</h3><p>Selecciona del universo únicamente las fichas pares.</p>'+fichas(universe,notationSet,"notation")+
-    '<div class="controls">'+button("empty","Vaciar A")+button("rule",ruleVisible?"Ocultar regla":"Ver la regla")+'</div>'+
+    '<section class="panel"><h3>3. Forma A con las fichas</h3><p>Selecciona del universo únicamente las fichas pares.</p>'+fichas(universe,notationSet,"notation")+
+    '<div class="controls">'+button("rule",ruleVisible?"Ocultar regla":"Ver la regla")+'</div><div class="minor-actions">'+button("empty","Vaciar A")+'</div>'+
     '<div class="choice-result"><span class="arrow">→</span><span class="math"><var>A</var> = '+list(selected)+'</span></div><p class="answer '+(matches?'good':selected.some(x=>x%2)?'bad':'')+'" aria-live="polite">'+(matches?'¡Listo! Elegiste las cuatro fichas pares de U.':selected.some(x=>x%2)?'Vas bien probando las fichas. Retira '+selected.filter(x=>x%2).join(", ")+' porque al dividirlas para 2 queda residuo.':selected.length?'Cada ficha seleccionada aparece dentro de A. Aún puedes buscar más pares.':'El círculo está vacío. Pulsa la ficha 2 para ver cómo entra en A.')+'</p></section>'+
     '<section class="diagram">'+diagram([notationSet],universe,r=>notationSet.size>0 && Boolean(r&1))+
     (ruleVisible?'<p class="math"><var>A</var> = {<var>x</var> ∈ <var>U</var> | <var>x</var> es par}</p><p class="'+(matches?'good':'muted')+'">'+(matches?'La lista y la regla describen el mismo conjunto.':'Selecciona todas las fichas pares del universo y retira las impares.')+'</p>':'<p class="muted">Por extensión enumeras los elementos. Por comprensión indicas la condición que deben cumplir.</p>')+'</section></div>'+
-    '<div class="next"><section class="panel"'+(lessonTabs[0]!==2?' hidden':'')+'><h3>Finito e infinito</h3><p>El conjunto de pares de U es finito. Los enteros positivos pares siguen la regla 2, 4, 6, …</p><p class="math">'+infinity.join(", ")+' …</p><p class="muted">La regla suma 2 a cada término y puede continuar indefinidamente.</p>'+button("more","Mostrar cuatro términos más")+'</section>'+
-    '<section class="panel"'+(lessonTabs[0]!==3?' hidden':'')+'><h3>Conjunto de partes</h3><p>Marca todos los subconjuntos de {2, 4}. Piensa qué fichas se pueden elegir.</p><div class="chips">'+[...parts,[6],[2,6]].map((set,i)=>button("power:"+i,list(set),power.has(i))).join("")+'</div><p class="answer '+(power.size===4&&[0,1,2,3].every(i=>power.has(i))?'good':'')+'" aria-live="polite">'+(power.size===4&&[0,1,2,3].every(i=>power.has(i))?'Encontraste los cuatro, incluido el vacío y el conjunto entero.':power.has(4)||power.has(5)?'Vas bien al revisar ficha por ficha. Retira las opciones con 6: esa ficha queda fuera de {2, 4}.':'El vacío cuenta. Cada ficha original se puede incluir o dejar afuera.')+'</p></section></div>';
+    '<div class="next"><section class="panel"'+(lessonTabs[0]!==2?' hidden':'')+'><h3>3. Extiende la sucesión</h3><p>El conjunto de pares de U es finito. Los enteros positivos pares siguen la regla 2, 4, 6, …</p><p class="math">'+infinity.join(", ")+' …</p><p class="muted">La regla suma 2 a cada término y puede continuar indefinidamente.</p>'+button("more","Mostrar cuatro términos más")+'</section>'+
+    '<section class="panel"'+(lessonTabs[0]!==3?' hidden':'')+'><h3>3. Construye el conjunto de partes</h3>'+
+    '<p>Elige dos o tres fichas para el conjunto base. Para sustituir una ficha, añade la nueva y retira la anterior.</p>'+fichas(universe,powerBase,"powerBase")+
+    '<p class="answer '+(powerNotice?"bad":"")+'" aria-live="polite">'+(powerNotice||'Base: '+list(base)+' · Cada ficha se puede incluir o dejar fuera. 2'+(base.length===2?'²':'³')+' = '+parts.length+' subconjuntos.')+'</p>'+
+    subsetTree(base)+'<p>Marca todos los subconjuntos de '+list(base)+'.</p><div class="chips">'+choices.map((set,i)=>button("power:"+i,list(set),power.has(i))).join("")+'</div>'+
+    '<p class="answer '+(allParts?'good':power.has(parts.length)?'bad':'')+'" aria-live="polite">'+
+    (allParts?'¡Encontraste los '+parts.length+' subconjuntos, incluido el vacío y el conjunto entero!':power.has(parts.length)?'Retira {'+decoy+'}: esa ficha queda fuera del conjunto base.':'Marcados: '+power.size+' de '+parts.length+'. El vacío también cuenta.')+'</p></section></div>';
+
 }
 
 let relationOrder = false;
@@ -268,7 +354,7 @@ function relationPage() {
   const other = [...b].filter(n=>!a.has(n));
   const equality = !missing.length && !other.length;
   const displayB = [...b].sort((x,y)=>relationOrder?y-x:x-y);
-  return '<h2>1.5 · Relaciones entre conjuntos</h2>'+lessonTrack(1)+guided(1)+'<p>Compara las fichas de los dos conjuntos. Cambia su orden o quita una para ver qué pasa.</p><div class="layout">'+
+  return '<h2>1.5 · Relaciones entre conjuntos</h2>'+lessonTrack(1)+guided(1)+'<p><strong>3. Compara las fichas de los dos conjuntos.</strong> Cambia su orden o quita una para ver qué pasa.</p><div class="layout">'+
     '<section class="panel"><h3 class="a">Fichas de <var>A</var></h3>'+fichas(universe,a,"setA")+'<p class="math"><var>A</var> = '+list([...a])+'</p><h3 class="b">Fichas de <var>B</var></h3>'+fichas(universe,b,"setB")+
     '<p class="math"><var>B</var> = '+(displayB.length?"{"+displayB.join(", ")+"}":"∅")+'</p>'+button("reorder","Invertir el orden de B",relationOrder)+'</section>'+
     '<section class="diagram">'+diagram(current,universe,r=>r===3,false,null,[...(missing.length?[1]:[]),...(other.length?[2]:[])])+
@@ -291,46 +377,78 @@ function operationsView() {
     checked ? '<p class="answer '+(passed?'good':'bad')+'">'+(passed?'¡Muy bien! Marcaste exactamente las regiones que pide la operación. '+hint:'Puedes afinar el sombreado. '+hint+
       (missing.length?' Te falta marcar: '+missing.map(r=>regionName(r,2)).join(" · ")+".":"")+
       (wrong.length?' Puedes quitar: '+wrong.map(r=>regionName(r,2)).join(" · ")+".":""))+'<br><span class="math">'+math(formula)+' = '+list(members)+'</span></p>' : '<p class="answer">Marca las regiones del diagrama y comprueba.</p>';
-  return '<div class="layout"><section class="panel kit"><h3>1 · Prepara las fichas</h3><p class="muted">Pulsa una ficha para añadirla o quitarla. Si sale de U, también sale de A y B.</p>'+
+  return '<div class="layout"><section class="panel kit"><h3>1. Prepara las fichas</h3><p class="muted">Pulsa una ficha para añadirla o quitarla. Si sale de U, también sale de A y B.</p>'+
     '<fieldset><legend>Universo <var>U</var></legend>'+fichas(universe,activeU,"universe")+'</fieldset>'+
     '<fieldset><legend class="a">Conjunto <var>A</var></legend>'+fichas([...activeU].sort((a,b)=>a-b),groups[0],"groupA")+(activeU.size?'':'<p>Añade primero una ficha al universo.</p>')+'</fieldset>'+
     '<fieldset><legend class="b">Conjunto <var>B</var></legend>'+fichas([...activeU].sort((a,b)=>a-b),groups[1],"groupB")+'</fieldset>'+
     '<p class="callout math"><var>A</var> = '+list([...groups[0]])+'<br><var>B</var> = '+list([...groups[1]])+'</p>'+
-    '<label for="operation"><strong>2 · Elige una operación</strong></label><select id="operation">'+operations.map((op,i)=>'<option value="'+i+'"'+(i===operation?" selected":"")+'>'+op[1]+'</option>').join("")+'</select></section>'+
-    '<section class="diagram"><h3>3 · Mira el resultado o resuelve el reto</h3><div class="controls">'+button("explore","Explorar",mode==="explore")+button("challenge","Resolver un reto",mode==="challenge")+'</div>'+
-    '<div class="controls" aria-label="Retos preparados">'+scenarios.map((preset,i)=>button("scenario:"+i,preset.label,scenario===i)).join("")+'</div>'+
+    '<label for="operation"><strong>2. Elige una operación</strong></label><select id="operation">'+operations.map((op,i)=>'<option value="'+i+'"'+(i===operation?" selected":"")+'>'+op[1]+'</option>').join("")+'</select></section>'+
+    '<section class="diagram"><h3>3. Mira el resultado o resuelve el reto</h3><div class="mode-box"><strong>Modo de trabajo</strong><div class="controls">'+button("explore","Explorar",mode==="explore")+button("challenge","Resolver un reto",mode==="challenge")+'</div><p class="muted">'+(mode==="explore"?"Observa cómo se sombrea el resultado de la operación.":"Marca tu respuesta antes de comprobarla.")+'</p></div>'+
+    '<div class="preset-box"><strong>Casos para explorar o resolver</strong><div class="controls" aria-label="Casos preparados">'+scenarios.map((preset,i)=>button("scenario:"+i,preset.label,scenario===i)).join("")+'</div></div>'+
     (activity?'<p class="callout">'+activity.description+'</p>':'')+
     '<h3 class="math">'+math(formula)+'</h3>'+diagram(groups.slice(0,2),activeU,mode==="explore"?correct:selected,mode==="challenge",checked?correct:null)+
-    (mode==="challenge"?'<div class="region-key" aria-label="Regiones del diagrama">'+[1,3,2,0].map(r=>button("region:"+r,regionName(r,2)+'<small>'+list(valuesOf(m=>m===r,groups,activeU))+' · '+(selected(r)?'Marcada':'Sin marcar')+'</small>',selected(r))).join("")+'</div><div class="controls">'+button("check","Comprobar")+button("clear","Limpiar sombreado")+'</div>':'')+
+    (mode==="challenge"?'<div class="region-key" aria-label="Regiones del diagrama">'+[1,3,2,0].map(r=>button("region:"+r,regionName(r,2)+'<small>'+list(valuesOf(m=>m===r,groups,activeU))+' · '+(selected(r)?'Marcada':'Sin marcar')+'</small>',selected(r))).join("")+'</div><div class="controls">'+button("check","Comprobar")+'</div><div class="minor-actions">'+button("clear","Limpiar sombreado")+'</div>':'')+
     '<div aria-live="polite">'+(checkNotice?'<p class="answer bad">'+checkNotice+'</p>':'')+result+'</div></section></div>';
 }
 function lawView() {
   const [family,title,left,right,summary] = laws[selectedLaw];
-  const count = JSON.stringify([left,right]).includes('"C"') ? 3 : 2;
+  const symbols=JSON.stringify([left,right]);
+  const count = symbols.includes('"C"') ? 3 : symbols.includes('"B"') ? 2 : symbols.includes('"A"') ? 1 : 0;
   const sets = lawGroups.slice(0,count);
   const sequences = [stages(left),stages(right)];
   const max = Math.max(...sequences.map(s=>s.length));
   const complete = step>=max-1;
-  const compareResult = selectedLaw===18 ? "Compara cómo cambia el lado de partida." : "✓ Ambos lados iluminan las mismas regiones.";
+  const compareResult = title.startsWith("¿") ? "Compara cómo cambia el lado de partida." : "✓ Ambos lados iluminan las mismas regiones.";
   const previous = step>0 ? button("prevStep","← Paso anterior") : "";
   const following = complete ? "" : button("nextStep","Paso siguiente →");
-  return '<section class="panel"><h3>Leyes visibles en Venn</h3><p>Elige una propiedad y sigue las operaciones de cada lado. Puedes cambiar las fichas para comprobar otro caso.</p>'+
-    '<label for="law">Propiedad</label><select id="law">'+laws.map(([name,label],i)=>'<option value="'+i+'"'+(i===selectedLaw?" selected":"")+'>'+name+' · '+label+'</option>').join("")+'</select><p class="math">'+math(title)+'</p>'+
-    '<div class="controls">'+previous+following+button("resetLaw","↺ Volver al inicio")+'</div>'+
+  const families=[...new Set(laws.map(item=>item[0]))];
+  return '<section class="panel"><h3>Leyes visibles en Venn</h3>'+
+    '<div class="law-selects"><div><label for="lawFamily">1. Familia</label><select id="lawFamily">'+families.map(name=>'<option'+(name===family?" selected":"")+'>'+name+'</option>').join("")+'</select></div>'+
+    '<div><label for="law">2. Propiedad específica</label><select id="law">'+laws.map(([name,label],i)=>name===family?'<option value="'+i+'"'+(i===selectedLaw?" selected":"")+'>'+label+'</option>':"").join("")+'</select></div></div>'+
+    '<h3>3. Reproduce o controla los pasos</h3><p class="math">'+math(title)+'</p>'+
+    '<div class="controls">'+button("playLaw",lawTimer===null?"▶ Reproducir":"Ⅱ Pausar")+previous+following+'</div>'+
+    '<div class="minor-actions">'+button("resetLaw","↺ Reiniciar demostración")+'</div>'+
     '<p aria-live="polite">Paso '+(step+1)+' de '+max+' · '+family+'</p><div class="compare">'+sequences.map((sequence,i)=>{
       const stage = sequence[Math.min(step,sequence.length-1)];
       const result = r=>evaluate(stage,r);
-      return '<div class="diagram"><h3>'+(i===0?'Lado izquierdo':'Lado derecho')+'</h3><p class="math">'+math(notation(stage))+'</p>'+diagram(sets,universe,result)+
+      const before=sequence[Math.min(Math.max(0,step-1),sequence.length-1)];
+      const changed=Array.from({length:1<<count},(_,r)=>r).filter(r=>step===0?result(r):evaluate(before,r)!==result(r));
+      const operation=Array.isArray(stage)?{or:"Une las regiones",and:"Conserva la zona común",not:"Invierte la pertenencia dentro de U",diff:"Retira la zona compartida"}[stage[0]]:"Localiza "+stage;
+      return '<div class="diagram"><h3>'+(i===0?'Lado izquierdo':'Lado derecho')+'</h3><div class="formula-trail math">'+(step>0&&before!==stage?'<span>'+math(notation(before))+'</span><span aria-hidden="true">→</span>':"")+'<strong>'+math(notation(stage))+'</strong></div><p class="signal">'+operation+'</p>'+diagram(sets,universe,result,false,null,changed)+
         '<p class="math">'+list(valuesOf(result,sets,universe))+'</p></div>';
     }).join("")+'</div><p class="answer" aria-live="polite">'+(complete?compareResult+" "+summary:"Avanza para ver qué fichas entran o salen de cada lado.")+'</p>'+
     '<details><summary>Cambiar fichas de los conjuntos de esta ley</summary>'+sets.map((set,i)=>'<h4><var>'+"ABC"[i]+'</var></h4>'+fichas(universe,set,"law"+i)).join("")+'</details></section>';
 }
 function operationsPage() {
-  if(lessonTabs[2]<2) return '<h2>1.6 · Operaciones con conjuntos</h2>'+lessonTrack(2)+guided(2)+(lessonTabs[2]===0?'<section class="diagram">'+diagram(groups.slice(0,2),activeU,r=>r===3)+'<p class="diagram-note">↑ El cruce iluminado reúne las fichas de A y B.</p></section>':'<div class="compare"><section class="diagram">'+diagram(groups.slice(0,2),activeU,r=>r===1)+'<p class="diagram-note">↑ A ∖ B conserva solo A.</p></section><section class="diagram">'+diagram(groups.slice(0,2),activeU,r=>r===2)+'<p class="diagram-note">↑ B ∖ A conserva solo B.</p></section></div>');
+  if(lessonTabs[2]<2) return '<h2>1.6 · Operaciones con conjuntos</h2>'+lessonTrack(2)+guided(2);
   return '<h2>1.6 · Operaciones con conjuntos</h2>'+lessonTrack(2)+(lessonTabs[2]===2?operationsView():lawView());
 }
 
+// Keep unchanged panels and their live diagrams mounted during other interactions.
+function updatePanels(target, markup) {
+  const template=document.createElement("template");
+  template.innerHTML=markup;
+  function sync(parent, source, depth) {
+    const desired=[...source.children];
+    let common=0;
+    while(common<desired.length && common<parent.children.length) {
+      const previous=parent.children[common];
+      const next=desired[common];
+      if(previous.outerHTML!==next.outerHTML) {
+        if(depth && previous.tagName===next.tagName && previous.className===next.className &&
+            [...previous.attributes].every(attr=>next.getAttribute(attr.name)===attr.value) && previous.attributes.length===next.attributes.length && next.children.length &&
+            [...next.childNodes].every(node=>node.nodeType!==3 || !node.textContent.trim())) sync(previous,next,depth-1);
+        else previous.replaceWith(next);
+      }
+      common++;
+    }
+    while(parent.children.length>common) parent.lastElementChild.remove();
+    for(const child of desired.slice(common)) parent.append(child);
+  }
+  sync(target,template.content,4);
+}
 function render(action) {
+  renderSerial=0;
   document.documentElement.dataset.theme=theme;
   document.getElementById("theme").textContent=theme==="dark"?"☀ Modo claro":"☾ Modo oscuro";
   const chaptersNav = document.getElementById("chapters");
@@ -339,8 +457,8 @@ function render(action) {
   const index = lessonTabs[page];
   const next = index<last ? button("topic:"+(index+1),"Siguiente actividad →") :
     page<2 ? button("page:"+(page+1),"Continuar a "+chapters[page+1]+" →") : "";
-  document.getElementById("lesson").innerHTML = [notationPage,relationPage,operationsPage][page]()+
-    '<div class="nav-next">'+(index>0?button("topic:"+(index-1),"← Actividad anterior"):"")+next+'</div>';
+  updatePanels(document.getElementById("lesson"),[notationPage,relationPage,operationsPage][page]()+
+    '<div class="nav-next">'+(index>0?button("topic:"+(index-1),"← Actividad anterior"):"")+next+'</div>');
   if (action) {
     const same = [...document.querySelectorAll("[data-action]")].find(el=>el.dataset.action===action);
     if (same) same.focus({preventScroll:true});
@@ -350,11 +468,30 @@ function toggle(set,x) {
   if (set.has(x)) set.delete(x);
   else set.add(x);
 }
+function lawLastStep() {
+  return Math.max(...laws[selectedLaw].slice(2,4).map(expr=>stages(expr).length))-1;
+}
+function pauseLaw() {
+  if(lawTimer!==null) clearInterval(lawTimer);
+  lawTimer=null;
+}
+function playLaw() {
+  if(lawTimer!==null) {pauseLaw();return;}
+  if(step>=lawLastStep()) step=0;
+  lawTimer=setInterval(()=>{
+    step++;
+    if(step>=lawLastStep()) pauseLaw();
+    render();
+  },1750);
+}
+
 function dispatch(action) {
   const [key,arg] = action.split(":");
   const n = Number(arg);
   checkNotice="";
+  if(["page","topic","prevStep","nextStep","resetLaw"].includes(key)) pauseLaw();
   switch (key) {
+    case "print": window.print(); return;
     case "theme":
       theme=theme==="dark"?"light":"dark";
       try { localStorage.setItem("conjuntos-tema",theme); } catch {}
@@ -366,7 +503,15 @@ function dispatch(action) {
     case "empty": notationSet.clear(); break;
     case "rule": ruleVisible=!ruleVisible; break;
     case "more": for(let i=0;i<4;i++) infinity.push(infinity.at(-1)+2); break;
-    case "power": toggle(power,n); break;
+    case "powerBase": {
+      const removing=powerBase.has(n);
+      powerNotice="";
+      if(removing && powerBase.size===2) powerNotice="Mantén al menos dos fichas. Añade una antes de retirar otra.";
+      else if(!removing && powerBase.size===3) powerNotice="El máximo es tres fichas. Retira una antes de añadir otra.";
+      else {toggle(powerBase,n);power.clear();}
+      break;
+    }
+    case "power": powerNotice="";toggle(power,n);break;
     case "setA": toggle(current[0],n); break;
     case "setB": toggle(current[1],n); break;
     case "reorder": relationOrder=!relationOrder; break;
@@ -377,7 +522,7 @@ function dispatch(action) {
       [preset.a,preset.b].forEach((values,i)=>{
         groups[i].clear(); values.forEach(x=>groups[i].add(x));
       });
-      operation=preset.operation;mode="challenge";checked=false;picked.clear();
+      operation=preset.operation;checked=false;picked.clear();
       break;
     }
     case "universe": scenario=-1; toggle(activeU,n); if(!activeU.has(n)) groups.forEach(g=>g.delete(n)); checked=false; break;
@@ -387,8 +532,9 @@ function dispatch(action) {
     case "region": toggle(picked,n);checked=false;break;
     case "check": checked=picked.size>0; if(!checked) checkNotice="Marca al menos una región antes de comprobar. Si una zona carece de fichas, puedes sombrearla igualmente: estás eligiendo una región."; break;
     case "clear": picked.clear();checked=false;break;
+    case "playLaw": playLaw();break;
     case "prevStep": step=Math.max(0,step-1);break;
-    case "nextStep": step=Math.min(step+1,Math.max(...laws[selectedLaw].slice(2,4).map(x=>stages(x).length))-1);break;
+    case "nextStep": step=Math.min(step+1,lawLastStep());break;
     case "resetLaw": step=0;break;
     case "law0": case "law1": case "law2": toggle(lawGroups[Number(key.at(-1))],n);break;
   }
@@ -415,8 +561,10 @@ if (typeof document !== "undefined") {
     checkNotice="";
     if(event.target.id==="operation") {
       operation=Number(event.target.value);scenario=-1;picked.clear();checked=false;
+    } else if(event.target.id==="lawFamily") {
+      pauseLaw();selectedLaw=laws.findIndex(item=>item[0]===event.target.value);step=0;
     } else if(event.target.id==="law") {
-      selectedLaw=Number(event.target.value);step=0;
+      pauseLaw();selectedLaw=Number(event.target.value);step=0;
     } else return;
     const id=event.target.id;
     render();
@@ -427,3 +575,4 @@ if (typeof document !== "undefined") {
 </script>
 </body>
 </html>
+
