@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="version" content="v1.0">
+<title>Simulador 2.2 — Ley de signos y operaciones con enteros | ESPE (v1.0)</title>
+<style>
+:root{color-scheme:light;--bg:#eef3f6;--surface:#fff;--soft:#f1f6f8;--ink:#132c3d;--muted:#475f6f;--line:#aabecb;--blue:#005a82;--blue-bg:#dceff9;--orange:#884409;--orange-bg:#ffedd8;--green:#185640;--green-bg:#d9ece1;--red:#9d3045;--red-bg:#fcebf0;--shadow:0 16px 40px #16374a12}
+html[data-theme=dark]{color-scheme:dark;--bg:#0c1722;--surface:#152533;--soft:#1c3141;--ink:#eef6fa;--muted:#b6cad5;--line:#577385;--blue:#87d6fc;--blue-bg:#224258;--orange:#ffbd77;--orange-bg:#4b3426;--green:#a6d4ba;--green-bg:#254c3e;--red:#ffacba;--red-bg:#4d2b39;--shadow:none}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 "Segoe UI",system-ui,sans-serif}h1,h2,h3,p{margin:0 0 .65rem}h1{line-height:1.1;font-size:clamp(2rem,5vw,3.5rem);max-width:22ch}h2{line-height:1.2;font-size:clamp(1.5rem,4vw,2.25rem)}h3{font-size:1.12rem}button,input,select{font:inherit;color:inherit}button,select,input{background:var(--surface);border:1px solid var(--line);border-radius:.55rem;padding:.48rem .72rem}button{cursor:pointer;font-weight:650}button:hover{border-color:var(--blue);background:var(--blue-bg)}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}[hidden]{display:none!important}
+.wrap{width:min(1100px,calc(100% - 2rem));margin:auto}.mast{padding:clamp(1.5rem,4vw,3.5rem) 0 1.2rem;display:flex;align-items:start;justify-content:space-between;gap:1rem}.scope,.eyebrow{color:var(--blue);font-weight:700}.scope,.refs,.muted{font-size:.92rem}.refs,.muted{color:var(--muted)}.tools,.actions,.pills{display:flex;flex-wrap:wrap;gap:.5rem}.tools{justify-content:flex-end}.reset{color:var(--red)}.primary{color:var(--blue);background:var(--blue-bg);border-color:var(--blue)}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;margin-bottom:1rem}nav button{text-align:left;padding:.7rem .8rem}nav button[aria-selected=true]{background:var(--blue-bg);color:var(--blue);border-color:var(--blue);box-shadow:inset 0 -3px var(--blue)}
+main{padding-bottom:1.6rem}.intro{padding:.6rem 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}.card{background:var(--surface);border:1px solid var(--line);border-radius:1rem;padding:clamp(.8rem,2.4vw,1.35rem);box-shadow:var(--shadow);min-width:0}.stack{display:grid;gap:1rem}.math{font-family:Cambria,Georgia,serif;font-size:clamp(1.25rem,3vw,1.8rem);font-variant-numeric:lining-nums tabular-nums;overflow-wrap:anywhere}.work{background:var(--soft);border-radius:.7rem;padding:.75rem;margin:.75rem 0}.work:empty{display:none}.fields{display:flex;flex-wrap:wrap;gap:.65rem;align-items:end;margin:.75rem 0}label{display:grid;gap:.25rem;font-weight:650}input{width:8rem;max-width:100%}select{max-width:100%}.note{min-height:3.35rem;border-inline-start:3px solid var(--line);background:var(--soft);padding:.65rem .75rem;border-radius:.4rem;margin:.75rem 0;color:var(--muted)}.note.good,.good{background:var(--green-bg);border-color:var(--green);color:var(--green)}.note.bad{background:var(--red-bg);border-color:var(--red);color:var(--red)}.pills>span{display:inline-block;border-radius:.35rem;padding:.3rem .55rem;font-weight:700}.blue{background:var(--blue-bg);color:var(--blue)}.orange{background:var(--orange-bg);color:var(--orange)}.legend{display:flex;flex-wrap:wrap;gap:.45rem;margin:.75rem 0}.legend span{padding:.2rem .5rem;border-radius:.3rem}.rule-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.75rem 0}.rule-grid div{padding:.55rem;border-radius:.5rem;background:var(--soft)}.rule-grid span{display:block;font-size:.86rem;color:var(--muted)}.factor-list{display:flex;gap:.5rem;flex-wrap:wrap}.factor-list span{border:1px solid var(--line);padding:.3rem .55rem;border-radius:.3rem;font-weight:700}.scheme{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem}.scheme span{min-width:0;padding:.4rem;overflow-wrap:anywhere;border-radius:.35rem}svg{display:block;width:100%;height:auto;background:var(--soft);border-radius:.65rem}svg text{fill:var(--ink);font-family:"Segoe UI",sans-serif;font-weight:650;paint-order:stroke fill;stroke:var(--soft);stroke-width:3px;stroke-linejoin:round}.axis{stroke:var(--line);stroke-width:2}.tick{stroke:var(--muted)}.hop{fill:none;stroke-width:4;stroke-linecap:round}.start{stroke:var(--blue);fill:var(--blue)}.move{stroke:var(--orange);fill:var(--orange)}.finish{stroke:var(--green);fill:var(--green)}footer{padding:1rem 0 1.8rem;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line)}button[aria-pressed=true]{border-color:var(--green);background:var(--green-bg);color:var(--green)}
+@media(max-width:760px){.grid{grid-template-columns:1fr}nav{grid-template-columns:1fr 1fr}.mast{flex-direction:column}.tools{justify-content:start}}
+@media print{html[data-theme]{color-scheme:light;--bg:#fff;--surface:#fff;--soft:#f1f6f8;--ink:#132c3d;--muted:#475f6f;--line:#aabecb;--blue:#005a82;--blue-bg:#dceff9;--orange:#884409;--orange-bg:#ffedd8;--green:#185640;--green-bg:#d9ece1;--red:#9d3045;--red-bg:#fcebf0;--shadow:none}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{width:100%}.mast{display:block;padding:.5rem 0}h1{font-size:25pt;max-width:none}.tools,nav,button{display:none!important}.grid{display:block}.card{box-shadow:none;break-inside:avoid;margin-bottom:.7rem}svg{max-height:45mm}input,select{color:var(--ink)}footer{padding:.6rem 0}}
+.division-grid{grid-template-areas:"inputs groups" "answer groups"}
+.division-inputs{grid-area:inputs}.division-groups{grid-area:groups}.division-answer{grid-area:answer}
+.division-answer details{margin:.6rem 0 .85rem;color:var(--muted)}
+.division-answer summary{cursor:pointer;font-weight:650}
+@media(max-width:760px){.division-grid{grid-template-areas:"inputs" "groups" "answer"}}
+@media print{.division-answer details{display:none}}
+.reparto{margin-top:.65rem}
+.reparto-meta{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.7rem 0}
+.reparto-meta span{display:block;padding:.5rem .65rem;border-radius:.55rem}
+.reparto-meta strong{display:block;font-size:1.3rem;line-height:1.15;font-variant-numeric:tabular-nums}
+.group-board{display:flex;flex-wrap:wrap;gap:.45rem;padding:.65rem;border-radius:.55rem;background:var(--soft);min-height:3.25rem}
+.unit-row{display:flex;flex-wrap:wrap;gap:.2rem;align-content:center}
+.group{padding:.38rem;border:1px solid var(--blue);border-radius:.4rem;background:var(--blue-bg);min-width:0}
+.group-count{align-self:center;color:var(--blue);font-weight:700;padding:.3rem .5rem}
+.loose{display:grid;gap:.3rem;margin:.6rem 0;padding:.55rem;border:1px dashed var(--orange);border-radius:.55rem;background:var(--orange-bg);color:var(--orange)}
+.unit{display:block;width:.7rem;height:.7rem;border-radius:.16rem;background:var(--blue)}
+.loose .unit{background:var(--orange)}
+.reparto-caption{margin:.55rem 0 .7rem;color:var(--muted)}
+.reparto-caption.good{color:var(--green);background:var(--green-bg);border-radius:.4rem;padding:.35rem .55rem}
+button[aria-disabled=true]{opacity:.65;cursor:default}
+@media print{.reparto,.group-board,.loose{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="wrap mast">
+  <div><p class="eyebrow">Simulador 2.2 — ESPE (v1.0)</p><h1>Ley de signos y operaciones con enteros</h1><p class="scope">Capítulo 2: Números reales</p></div>
+  <div class="tools"><button type="button" id="theme">Modo oscuro</button><button type="button" id="print">Imprimir / PDF</button><button type="button" id="reset-activity" class="reset">Reiniciar actividad</button></div>
+</header>
+<main class="wrap">
+<nav role="tablist" aria-label="Actividades con enteros">
+  <button type="button" id="tab-sign" role="tab" aria-controls="sign" aria-selected="true">Ley de signos</button>
+  <button type="button" id="tab-line" role="tab" aria-controls="line" aria-selected="false" tabindex="-1">Suma y resta</button>
+  <button type="button" id="tab-div" role="tab" aria-controls="div" aria-selected="false" tabindex="-1">División y residuo</button>
+  <button type="button" id="tab-factors" role="tab" aria-controls="factors" aria-selected="false" tabindex="-1">Divisibilidad y primos</button>
+</nav>
+<section id="sign" role="tabpanel" aria-labelledby="tab-sign">
+  <div class="intro"><h2>Elige el signo del resultado</h2><p class="refs">Sílabo 2.1 | Material 3.6 y 3.7, págs. 8–13</p></div>
+  <div class="grid">
+    <section class="card">
+      <h3>Predice y comprueba</h3>
+      <div class="fields"><label>Operación<select id="sign-op"><option value="mul">Multiplicación</option><option value="div">División exacta</option></select></label>
+      <label>Caso<select id="sign-case"><option value="pp">Dos positivos</option><option value="pn">Positivo y negativo</option><option value="np">Negativo y positivo</option><option value="nn">Dos negativos</option><option value="zp">Primer número cero</option><option value="pz">Segundo número cero</option></select></label></div>
+      <div class="pills" id="sign-pills"></div><p class="math work" id="sign-expression"></p>
+      <div class="actions" aria-label="Posibles resultados">
+        <button type="button" data-sign="positive" aria-pressed="false">Positivo</button><button type="button" data-sign="negative" aria-pressed="false">Negativo</button><button type="button" data-sign="zero" aria-pressed="false">Cero</button><button type="button" data-sign="undefined" aria-pressed="false">No definida</button>
+      </div>
+      <p class="note" id="sign-feedback" role="status">Observa ambos números y elige una opción.</p>
+      <button type="button" class="reset" data-reset="sign">Reiniciar pregunta</button>
+    </section>
+    <section class="card"><h3>Guía de signos</h3>
+      <p>En una multiplicación o división con dos números distintos de cero, compara sus signos.</p>
+      <div class="rule-grid"><div><strong>Iguales → positivo</strong><span>Positivo con positivo, o negativo con negativo.</span></div><div><strong>Distintos → negativo</strong><span>Un número positivo y otro negativo.</span></div></div>
+      <p class="muted">Con cero, identifica primero su papel. Multiplicar por cero da cero. Dividir cero entre un número distinto de cero da cero. Un divisor cero impide la división.</p>
+    </section>
+  </div>
+</section>
+<section id="line" role="tabpanel" aria-labelledby="tab-line" hidden>
+  <div class="intro"><h2>Recorre la recta numérica</h2><p class="refs">Sílabo 2.1 | Material 3.6 y 3.7, págs. 8–11</p></div>
+  <div class="grid">
+    <form class="card" id="line-form" novalidate>
+      <h3>Calcula la posición final</h3><p>Escoge dos enteros de −12 a 12. Para restar, suma el opuesto del segundo entero.</p>
+      <div class="fields"><label>Primer entero<input id="line-a" type="number" min="-12" max="12" step="1" value="3" required></label>
+      <label>Operación<select id="line-op"><option value="minus">Resta</option><option value="plus">Suma</option></select></label>
+      <label>Segundo entero<input id="line-b" type="number" min="-12" max="12" step="1" value="8" required></label></div>
+      <p class="math work" id="line-expression"></p>
+      <div class="fields"><label>Tu resultado<input id="line-answer" type="number" min="-24" max="24" step="1" required></label>
+        <button class="primary">Comprobar</button></div>
+      <p id="line-feedback" class="note" role="status">Escribe el entero en el que termina el recorrido.</p>
+      <button type="button" class="reset" data-reset="line">Reiniciar ejercicio</button>
+    </form>
+    <section class="card"><h3>Del cero al resultado</h3>
+      <div class="legend"><span class="blue">Inicio en el primer entero</span><span class="orange">Desplazamiento</span><span class="good">Resultado comprobado</span></div>
+      <div id="number-line"></div>
+      <p id="line-guide" class="muted"></p>
+      <button type="button" id="replay-line">Reproducir recorrido</button>
+    </section>
+  </div>
+</section>
+<section id="div" role="tabpanel" aria-labelledby="tab-div" hidden>
+  <div class="intro"><h2>Comprueba el cociente y el residuo</h2><p class="refs">Sílabo 2.1 | Material 3.6 y 3.7, págs. 9 y 12–14</p></div>
+  <div class="grid division-grid">
+    <section class="card division-inputs">
+      <h3>1. Elige los números</h3>
+      <p>El dividendo dice cuántas fichas tienes. El divisor dice cuántas fichas van en cada grupo.</p>
+      <div class="fields"><label>Dividendo<input id="div-a" form="division-form" type="number" min="-999" max="999" step="1" value="13" required></label>
+      <label>Divisor<input id="div-b" form="division-form" type="number" min="-99" max="99" step="1" value="4" required></label></div>
+    </section>
+    <section class="card division-groups"><h3>2. Forma grupos</h3>
+      <p id="group-context" class="muted"></p>
+      <div id="group-practice" class="reparto">
+        <div class="reparto-meta" id="group-counts" role="status" aria-atomic="true"></div>
+        <div class="group-board" id="group-board" aria-hidden="true"></div>
+        <div class="loose" id="group-loose" aria-hidden="true"></div>
+        <p class="reparto-caption" id="group-caption"></p>
+        <div class="actions">
+          <button type="button" id="group-add" class="primary" aria-describedby="group-caption">Formar un grupo</button>
+          <button type="button" id="group-batch" aria-describedby="group-caption" hidden>Formar 10 grupos</button>
+          <button type="button" id="group-remove" aria-describedby="group-caption">Deshacer un grupo</button>
+          <button type="button" class="reset" id="group-reset">Reiniciar reparto</button>
+        </div>
+      </div>
+    </section>
+    <form class="card division-answer" id="division-form" novalidate>
+      <h3>3. Comprueba tu respuesta</h3>
+      <p>El <strong>cociente</strong> cuenta los grupos completos. El <strong>residuo</strong> cuenta las fichas que quedan cuando ya no puedes formar otro grupo.</p>
+      <div class="fields"><label>Cociente<input id="div-q" type="number" min="-999" max="999" step="1" required></label>
+      <label>Residuo<input id="div-r" type="number" min="0" max="98" step="1" required></label>
+      <button class="primary">Comprobar</button></div>
+      <p id="div-feedback" class="note" role="status">Escribe un cociente y un residuo para comprobarlos.</p>
+      <p class="math work" id="div-equation"></p>
+      <details><summary>¿Cómo se comprueba la división?</summary>
+        <p class="math work">D = d × q + r</p>
+        <p>Multiplica el divisor por el cociente y suma el residuo para obtener el dividendo. Si el residuo es cero, la división es exacta.</p>
+        <p>Con números negativos usamos la misma igualdad. El residuo debe ser mayor o igual que cero y menor que el valor absoluto del divisor.</p>
+      </details>
+      <button type="button" class="reset" data-reset="div">Reiniciar ejercicio</button>
+    </form>
+  </div>
+</section>
+<section id="factors" role="tabpanel" aria-labelledby="tab-factors" hidden>
+  <div class="intro"><h2>Investiga divisores y números primos</h2><p class="refs">Sílabo 2.1 | Material 3.7.1 y 3.7.2, pág. 14</p></div>
+  <div class="grid">
+    <div class="stack">
+      <form class="card" id="factor-form" novalidate>
+        <h3>¿Es múltiplo? ¿Es divisor?</h3><p>Si la división de <var>n</var> entre <var>d</var> es exacta, <var>n</var> es múltiplo de <var>d</var> y <var>d</var> divide a <var>n</var>.</p>
+        <div class="fields"><label>Número n<input id="factor-n" type="number" min="-999" max="999" step="1" value="56" required></label>
+          <label>Posible divisor d<input id="factor-d" type="number" min="-999" max="999" step="1" value="8" required></label>
+          <button class="primary">Verificar</button></div>
+        <p class="note" id="factor-feedback" role="status">Compara los dos enteros.</p>
+        <button type="button" class="reset" data-reset="factor">Reiniciar verificador</button>
+      </form>
+      <form class="card" id="criterion-form" novalidate>
+        <h3>Prueba un criterio rápido</h3>
+        <div class="fields"><label>Entero<input id="criterion-n" type="number" min="-999" max="999" step="1" value="135" required></label>
+          <label>Criterio<select id="criterion-d"><option>2</option><option>3</option><option>5</option><option>9</option><option>10</option></select></label>
+          <button class="primary">Aplicar criterio</button></div>
+        <p class="muted" id="criterion-rule"></p><p class="note" id="criterion-feedback" role="status">Aplica el criterio para ver qué cifras deciden.</p>
+        <button type="button" class="reset" data-reset="criterion">Reiniciar criterio</button>
+      </form>
+    </div>
+    <form class="card" id="prime-form" novalidate>
+      <h3>¿Primo, compuesto o caso especial?</h3><p>Un primo es un entero mayor que 1 con exactamente dos divisores positivos. Un compuesto tiene más de dos.</p>
+      <div class="fields"><label>Entero a clasificar<input id="prime-n" type="number" min="-999" max="999" step="1" value="29" required></label>
+        <label>Tu clasificación<select id="prime-answer" required><option value="">Elige una opción</option><option value="prime">Primo</option><option value="composite">Compuesto</option><option value="special">Ni primo ni compuesto</option></select></label>
+        <button class="primary">Comprobar</button></div>
+      <p class="note" id="prime-feedback" role="status">Piensa primero en sus divisores positivos.</p><div class="factor-list" id="prime-factors"></div>
+      <button type="button" class="reset" data-reset="prime">Reiniciar clasificación</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="wrap">Universidad de las Fuerzas Armadas ESPE | Proyecto de vinculación CE-GP-0037-2025</footer>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const say=(id,message,state="")=>{
+  const node=el(id);
+  node.textContent=message;
+  node.className="note"+(state?" "+state:"");
+};
+const number=id=>{
+  const field=el(id);
+  return field.validity.valid && Number.isInteger(field.valueAsNumber)?field.valueAsNumber:null;
+};
+const fmt=n=>String(n).replace(/^-/, "−");
+const operand=n=>n<0?"("+fmt(n)+")":fmt(n);
+const forms={
+  line:"line-form",div:"division-form",factor:"factor-form",criterion:"criterion-form",prime:"prime-form"
+};
+let current="sign";
+let lineCorrect=false;
+let lineAnimations=[];
+const reduction=matchMedia("(prefers-reduced-motion: reduce)");
+function stopMotion(){
+  lineAnimations.forEach(animation=>animation.cancel());
+  lineAnimations=[];
+}
+const tabs=[...document.querySelectorAll('[role="tab"]')];
+function showTab(id,focus=false){
+  stopMotion();
+  current=id;
+  for(const tab of tabs){
+    const selected=tab.getAttribute("aria-controls")===id;
+    tab.setAttribute("aria-selected",selected);
+    tab.tabIndex=selected?0:-1;
+    el(tab.getAttribute("aria-controls")).hidden=!selected;
+    if(selected&&focus)tab.focus();
+  }
+}
+tabs.forEach((tab,i)=>{
+  tab.addEventListener("click",()=>showTab(tab.getAttribute("aria-controls")));
+  tab.addEventListener("keydown",event=>{
+    const last=tabs.length-1;
+    const target={ArrowLeft:(i+last)%tabs.length,ArrowRight:(i+1)%tabs.length,Home:0,End:last}[event.key];
+    if(target===undefined)return;
+    event.preventDefault();
+    showTab(tabs[target].getAttribute("aria-controls"),true);
+  });
+});
+let theme="light";
+try{theme=localStorage.getItem("espe-enteros-theme")==="dark"?"dark":"light";}catch{}
+function applyTheme(){
+  document.documentElement.dataset.theme=theme;
+  el("theme").textContent=theme==="dark"?"Modo claro":"Modo oscuro";
+}
+el("theme").addEventListener("click",()=>{
+  theme=theme==="dark"?"light":"dark";
+  applyTheme();
+  try{localStorage.setItem("espe-enteros-theme",theme);}catch{}
+});
+el("print").addEventListener("click",()=>{stopMotion();window.print();});
+window.addEventListener("beforeprint",stopMotion);
+applyTheme();
+
+const cases={pp:[1,1],pn:[1,-1],np:[-1,1],nn:[-1,-1],zp:[0,1],pz:[1,0]};
+function signExercise(){
+  const [x,y]=cases[el("sign-case").value];
+  const divide=el("sign-op").value==="div";
+  const a=(divide?30:3)*x;
+  const b=5*y;
+  const value=divide?(b===0?null:a/b):a*b;
+  const key=value===null?"undefined":value===0?"zero":value>0?"positive":"negative";
+  const statement=fmt(a)+(divide?" ÷ ":" × ")+operand(b);
+  const reason=value===null?"El divisor es cero. La división no está definida.":
+    value===0?(divide?"Cero dividido entre un número distinto de cero da cero.":"Un factor cero hace que el producto sea cero."):
+    Math.sign(a)===Math.sign(b)?"Los dos signos son iguales.":"Los dos signos son distintos.";
+  return {a,b,key,value,statement,reason};
+}
+const signAttempts=new Map();
+const signKey=()=>el("sign-op").value+":"+el("sign-case").value;
+const signButtons=[...document.querySelectorAll("[data-sign]")];
+function showSign(){
+  const {a,b,statement}=signExercise();
+  el("sign-expression").textContent=statement+" = ?";
+  el("sign-pills").innerHTML='<span class="blue">Primer número: '+fmt(a)+'</span><span class="orange">Segundo número: '+fmt(b)+'</span>';
+  signButtons.forEach(button=>button.setAttribute("aria-pressed","false"));
+  say("sign-feedback","Observa ambos números y elige una opción.");
+  if(signAttempts.has(signKey()))chooseSign(signAttempts.get(signKey()));
+}
+function chooseSign(choice){
+  signAttempts.set(signKey(),choice);
+  const {a,b,key,value,statement,reason}=signExercise();
+  const correct=choice===key;
+  signButtons.forEach(button=>button.setAttribute("aria-pressed",String(correct&&button.dataset.sign===choice)));
+  if(correct){
+    const result=value===null?statement+" no está definida.":statement+" = "+fmt(value)+".";
+    el("sign-expression").textContent=result;
+    say("sign-feedback",reason+" "+result,"good");
+  }else{
+    el("sign-expression").textContent=statement+" = ?";
+    const hint=b===0&&el("sign-op").value==="div"?"Revisa el divisor. ¿Se permite dividir entre cero?":
+      a===0||b===0?"Aquí interviene un cero. Identifica su papel antes de comparar signos.":
+      reason+" Decide qué signo corresponde a esa combinación.";
+    say("sign-feedback",hint+" Inténtalo otra vez.","bad");
+  }
+}
+el("sign-op").addEventListener("change",showSign);
+el("sign-case").addEventListener("change",showSign);
+signButtons.forEach(button=>button.addEventListener("click",()=>chooseSign(button.dataset.sign)));
+showSign();
+
+function lineExercise(){
+  const a=number("line-a");
+  const b=number("line-b");
+  const subtract=el("line-op").value==="minus";
+  if(a===null||b===null)return null;
+  const delta=subtract?-b:b;
+  const result=a+delta;
+  const expression=fmt(a)+(subtract?" − ":" + ")+operand(b);
+  return {a,b,delta,result,expression,subtract};
+}
+function drawLine(data,solved=false,animate=false){
+  stopMotion();
+  if(!data){el("number-line").replaceChildren();return;}
+  const {a,result,delta}=data;
+  const left=Math.min(0,a,result)-1;
+  const right=Math.max(0,a,result)+1;
+  const x=n=>28+(n-left)*624/(right-left);
+  const ticks=[];
+  const step=right-left>16?2:1;
+  for(let n=left;n<=right;n++)if(n%step===0||n===a||n===0||(solved&&n===result))ticks.push(n);
+  const labels=ticks.filter(n=>n%step===0);
+  const arrow=(from,to,y,cls,phase)=>{
+    if(from===to)return '<path class="'+cls+' hop" data-stage="'+phase+'" d="M '+(x(to)-4)+' '+y+' h 8"/>';
+    const end=x(to), direction=Math.sign(to-from);
+    return '<g class="'+cls+'" data-stage="'+phase+'"><path class="hop" d="M '+x(from)+' '+y+' H '+end+'"/><path d="M '+end+' '+y+' l '+(-direction*9)+' -5 v 10 z"/></g>';
+  };
+  const startMarker='<path class="start" data-stage="1" d="M '+x(a)+' 66 v 20"/>';
+  const move=solved?arrow(a,result,47,"move",2)+'<path class="finish" data-stage="3" d="M '+x(result)+' 66 v 20"/>':"";
+  const captions='<text data-stage="1" x="'+x(a)+'" y="126" text-anchor="middle" font-size="18">Inicio '+fmt(a)+'</text>'+
+    (solved?'<text data-stage="3" x="'+x(result)+'" y="24" text-anchor="middle" font-size="18">'+fmt(result)+'</text>':"");
+  el("number-line").innerHTML='<svg viewBox="0 0 680 144" role="img" aria-label="'+
+    (solved?"Inicio "+fmt(a)+", desplazamiento "+fmt(delta)+", resultado "+fmt(result):"Recta numérica con inicio en "+fmt(a))+
+    '"><g data-stage="0"><path class="axis" d="M 20 76 H 660"/>'+
+    ticks.map(n=>'<path class="tick" d="M '+x(n)+' 71 v 10"/>').join("")+
+    '</g>'+startMarker+move+labels.map(n=>'<text data-stage="1" x="'+x(n)+'" y="103" text-anchor="middle" font-size="16">'+fmt(n)+'</text>').join("")+captions+'</svg>';
+  if(animate&&!reduction.matches){
+    lineAnimations=[...el("number-line").querySelectorAll("[data-stage]")].map(node=>
+      node.animate([{opacity:0},{opacity:1}],{duration:240,delay:[0,320,870,1400][Number(node.dataset.stage)],fill:"both"}));
+  }
+}
+function refreshLine(){
+  lineCorrect=false;
+  const data=lineExercise();
+  el("line-expression").textContent=data?data.expression+" = ?":"";
+  el("line-guide").textContent=data?
+    "Parte de "+fmt(data.a)+". "+(data.subtract?"Restar "+fmt(data.b)+" equivale a sumar "+fmt(data.delta)+". ":"")+
+    (data.delta===0?"No hay desplazamiento.":"Prepara "+Math.abs(data.delta)+" unidades hacia la "+(data.delta<0?"izquierda.":"derecha.")):
+    "Usa dos enteros de −12 a 12 para dibujar la recta.";
+  say("line-feedback","Escribe el entero en el que termina el recorrido.");
+  drawLine(data);
+}
+function sumReason({a,delta,result}){
+  if(a===0||delta===0)return "Sumar cero conserva el otro entero.";
+  if(result===0)return "Los desplazamientos tienen igual magnitud y sentidos opuestos. Se cancelan.";
+  if(Math.sign(a)===Math.sign(delta))return "Los dos sumandos tienen el mismo signo. Suma sus magnitudes y conserva ese signo.";
+  return "Resta las magnitudes y conserva el signo del sumando con mayor valor absoluto.";
+}
+el("line-form").addEventListener("submit",event=>{
+  event.preventDefault();
+  const data=lineExercise(), answer=number("line-answer");
+  if(!data||answer===null){say("line-feedback","Completa los campos con enteros dentro de los rangos indicados.","bad");return;}
+  lineCorrect=answer===data.result;
+  say("line-feedback",lineCorrect?sumReason(data)+" Llegaste a "+fmt(data.result)+".":sumReason(data)+" Revisa el punto de llegada desde "+fmt(data.a)+".",lineCorrect?"good":"bad");
+  el("line-expression").textContent=data.expression+(data.subtract?" = "+fmt(data.a)+" + "+operand(data.delta):"")+(lineCorrect?" = "+fmt(data.result):" = ?");
+  drawLine(data,lineCorrect,true);
+});
+for(const id of ["line-a","line-op","line-b","line-answer"])el(id).addEventListener("input",refreshLine);
+el("replay-line").addEventListener("click",()=>drawLine(lineExercise(),lineCorrect,true));
+refreshLine();
+
+function division(a,b){
+  const magnitude=Math.abs(b);
+  const r=((a%magnitude)+magnitude)%magnitude;
+  return {q:(a-r)/b,r};
+}
+let formedGroups=0;
+function unitsMarkup(count){
+  return '<div class="unit-row">'+ '<span class="unit"></span>'.repeat(count)+'</div>';
+}
+function drawGroups(){
+  const a=number("div-a"),b=number("div-b");
+  const canGroup=a!==null&&b!==null&&a>=0&&b>0;
+  el("group-practice").hidden=!canGroup;
+  const context=el("group-context");
+  if(!canGroup){
+    context.textContent=a===null||b===null?"Completa el dividendo y el divisor para activar el reparto.":
+      b===0?"Para formar grupos, el divisor debe ser distinto de cero.":
+      "Con enteros negativos, usa la igualdad de abajo. Abre la ayuda de comprobación para ver cómo hallar el cociente y el residuo con signos.";
+    return;
+  }
+  const leftover=a-b*formedGroups;
+  const canAdd=leftover>=b;
+  context.textContent="Cada grupo debe reunir "+b+" "+(b===1?"ficha":"fichas")+". Forma grupos hasta que ya no alcancen las fichas sueltas.";
+  el("group-counts").innerHTML='<span class="blue"><strong>'+formedGroups+'</strong>Grupos completos</span>'+
+    '<span class="orange"><strong>'+leftover+'</strong>Fichas sueltas</span>';
+  const board=el("group-board");
+  if(formedGroups===0){
+    board.textContent="Todavía no hay grupos.";
+  }else{
+    const visible=Math.min(formedGroups,8);
+    const example=b<=12?unitsMarkup(b):'<strong>'+b+' fichas</strong>';
+    board.innerHTML=('<div class="group">'+example+'</div>').repeat(visible)+
+      (formedGroups>visible?'<span class="group-count">+'+(formedGroups-visible)+' grupos</span>':"");
+  }
+  el("group-loose").innerHTML=leftover===0?"No quedan fichas sueltas.":
+    unitsMarkup(Math.min(leftover,24))+(leftover>24?'<strong>+'+(leftover-24)+' fichas sueltas</strong>':"");
+  const caption=el("group-caption");
+  caption.textContent=canAdd?"Aún puedes formar otro grupo. Las fichas sueltas todavía no son el residuo final.":
+    "Ya no cabe otro grupo. Usa los dos contadores para escribir el cociente y el residuo.";
+  caption.classList.toggle("good",!canAdd);
+  el("group-add").setAttribute("aria-disabled",String(!canAdd));
+  el("group-remove").setAttribute("aria-disabled",String(formedGroups===0));
+  el("group-batch").hidden=Math.floor(a/b)<15;
+  el("group-batch").setAttribute("aria-disabled",String(leftover<b*10));
+}
+function changeGroups(delta){
+  const a=number("div-a"),b=number("div-b");
+  if(a===null||b===null||a<0||b<=0)return;
+  const next=formedGroups+delta;
+  if(next<0||next*b>a)return;
+  formedGroups=next;
+  drawGroups();
+}
+for(const [id,delta] of [["group-add",1],["group-batch",10],["group-remove",-1]]){
+  el(id).addEventListener("click",()=>changeGroups(delta));
+}
+el("group-reset").addEventListener("click",()=>{
+  formedGroups=0;
+  drawGroups();
+});
+function refreshDivision(resetGroups=false){
+  const a=number("div-a"),b=number("div-b");
+  el("div-equation").textContent=a===null||b===null||b===0?"":fmt(a)+" = "+operand(b)+" × q + r";
+  if(resetGroups){
+    formedGroups=0;
+    el("div-q").value="";
+    el("div-r").value="";
+    drawGroups();
+  }
+  say("div-feedback",b===0?"El divisor no puede ser cero. Cambia ese valor para continuar.":"Escribe un cociente y un residuo para comprobarlos.",b===0?"bad":"");
+}
+for(const id of ["div-a","div-b"])el(id).addEventListener("input",()=>refreshDivision(true));
+for(const id of ["div-q","div-r"])el(id).addEventListener("input",()=>refreshDivision());
+el("division-form").addEventListener("submit",event=>{
+  event.preventDefault();
+  const a=number("div-a"),b=number("div-b"),q=number("div-q"),r=number("div-r");
+  if(b===0){say("div-feedback","La división por cero no está definida. Cambia el divisor.","bad");return;}
+  if(a===null||b===null||q===null||r===null){say("div-feedback","Completa los campos con enteros. El residuo debe ser no negativo.","bad");return;}
+  if(r>=Math.abs(b)){say("div-feedback","Tu residuo debe ser menor que "+Math.abs(b)+". Revisa cuántas fichas caben en un grupo completo.","bad");return;}
+  const expected=division(a,b);
+  if(q!==expected.q||r!==expected.r){
+    say("div-feedback","Con tus valores, d × q + r da "+fmt(b*q+r)+". Debe reconstruir el dividendo "+fmt(a)+". Revisa el producto y lo que sobra.","bad");
+    return;
+  }
+  el("div-equation").textContent=fmt(a)+" = "+operand(b)+" × "+operand(q)+" + "+r;
+  say("div-feedback",r===0?"División exacta. La igualdad se cumple y el residuo es cero.":"División inexacta. La igualdad se cumple y el residuo es menor que |d|.","good");
+});
+refreshDivision(true);
+
+function resetFactor(){
+  say("factor-feedback","Compara los dos enteros.");
+}
+el("factor-form").addEventListener("input",resetFactor);
+el("factor-form").addEventListener("submit",event=>{
+  event.preventDefault();
+  const n=number("factor-n"),d=number("factor-d");
+  if(n===null||d===null){say("factor-feedback","Escribe dos enteros de −999 a 999.","bad");return;}
+  if(d===0){say("factor-feedback","Cero no se admite como divisor en esta prueba. La división por cero no está definida.","bad");return;}
+  const {q,r}=division(n,d);
+  say("factor-feedback",r===0?fmt(n)+" es múltiplo de "+fmt(d)+" y "+fmt(d)+" es divisor de "+fmt(n)+". "+fmt(n)+" = "+operand(d)+" × "+operand(q)+" + 0.":
+    fmt(d)+" no divide a "+fmt(n)+". El residuo es "+r+": "+fmt(n)+" = "+operand(d)+" × "+operand(q)+" + "+r+".",r===0?"good":"");
+});
+const criteria={
+  2:"La última cifra es par: 0, 2, 4, 6 u 8.",
+  3:"La suma de las cifras es múltiplo de 3.",
+  5:"La última cifra es 0 o 5.",
+  9:"La suma de las cifras es múltiplo de 9.",
+  10:"La última cifra es 0."
+};
+function refreshCriterion(){
+  el("criterion-rule").textContent=criteria[el("criterion-d").value]+" Para un entero negativo, usa las cifras de su valor absoluto.";
+  say("criterion-feedback","Aplica el criterio para ver qué cifras deciden.");
+}
+el("criterion-form").addEventListener("input",refreshCriterion);
+el("criterion-form").addEventListener("submit",event=>{
+  event.preventDefault();
+  const n=number("criterion-n"),d=Number(el("criterion-d").value);
+  if(n===null){say("criterion-feedback","Escribe un entero de −999 a 999.","bad");return;}
+  const digits=[...String(Math.abs(n))].map(Number);
+  const sum=digits.reduce((total,digit)=>total+digit,0);
+  const divisible=n%d===0;
+  const evidence=d===3||d===9?"Suma de cifras: "+digits.join(" + ")+" = "+sum+". ":"Última cifra: "+digits.at(-1)+". ";
+  const parity=d===2?" Es "+(divisible?"par.":"impar."):"";
+  say("criterion-feedback",evidence+fmt(n)+(divisible?" es divisible por ":" no es divisible por ")+d+"."+parity,divisible?"good":"");
+});
+refreshCriterion();
+
+function divisors(n){
+  const small=[],large=[];
+  for(let d=1;d*d<=n;d++){
+    if(n%d!==0)continue;
+    small.push(d);
+    if(d*d!==n)large.push(n/d);
+  }
+  return small.concat(large.reverse());
+}
+function refreshPrime(){
+  el("prime-factors").replaceChildren();
+  say("prime-feedback","Piensa primero en sus divisores positivos.");
+}
+el("prime-form").addEventListener("input",refreshPrime);
+el("prime-form").addEventListener("submit",event=>{
+  event.preventDefault();
+  const n=number("prime-n"),choice=el("prime-answer").value;
+  if(n===null||!choice){say("prime-feedback","Escribe un entero y selecciona una clasificación.","bad");return;}
+  const items=n>=1?divisors(n):[];
+  const expected=n<2?"special":items.length===2?"prime":"composite";
+  const why=n===0?"Todo entero positivo divide a 0. Cero no es primo ni compuesto.":
+    n===1?"El único divisor positivo de 1 es 1. Por eso no es primo ni compuesto.":
+    n<0?"En este curso, la clasificación de primos y compuestos se aplica a enteros positivos mayores que 1.":
+    expected==="prime"?n+" tiene exactamente dos divisores positivos: 1 y "+n+".":
+    items[1]+" divide a "+n+" y está entre 1 y "+n+". Es compuesto porque tiene más de dos divisores positivos.";
+  if(choice!==expected){
+    const hint=n<2?"Revisa la condición inicial: los primos y compuestos deben ser mayores que 1.":
+      "Revisa si hay algún divisor positivo entre 1 y "+n+". Con exactamente dos divisores es primo; con más de dos es compuesto.";
+    say("prime-feedback",hint+" Prueba otra opción.","bad");
+    return;
+  }
+  say("prime-feedback",why,"good");
+  for(const item of items){
+    const token=document.createElement("span");
+    token.textContent=item;
+    el("prime-factors").append(token);
+  }
+});
+function resetBlock(block){
+  stopMotion();
+  if(block==="sign"){
+    signAttempts.clear();
+    el("sign-op").value="mul";
+    el("sign-case").value="pp";
+    showSign();
+    return;
+  }
+  el(forms[block]).reset();
+  ({line:refreshLine,div:()=>refreshDivision(true),factor:resetFactor,criterion:refreshCriterion,prime:refreshPrime})[block]();
+}
+document.querySelectorAll("[data-reset]").forEach(button=>{
+  button.addEventListener("click",()=>resetBlock(button.dataset.reset));
+});
+el("reset-activity").addEventListener("click",()=>{
+  const blocks=current==="factors"?["factor","criterion","prime"]:[current];
+  blocks.forEach(resetBlock);
+});
+</script>
+</body>
+</html>
